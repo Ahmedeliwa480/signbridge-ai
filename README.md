@@ -28,6 +28,10 @@ and their design choices are not made yet.
 | Sentence-level translation | Not started. The gloss step is a dictionary, not a translator: it does not reorder Arabic into sign order |
 | Mobile app, avatar, design | Not started, deliberately. Options go to the product owner first |
 
+**CI note:** GitHub Actions is currently failing to start runs for this repository with an
+internal GitHub error, not a build error. The three test scripts pass locally; details and
+evidence are in `CI_STATUS.md`.
+
 ## Why it is built in this order
 
 The literature (summarised in `docs/RESEARCH.md`) says isolated sign recognition is a solved
