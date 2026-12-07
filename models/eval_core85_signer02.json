@@ -1,0 +1,426 @@
+{
+  "weights": "artifacts/core_n86/sign_gru.pt",
+  "test_dir": "/downloads/karsl/c_test_n86_v2",
+  "test_signers": [
+    "02"
+  ],
+  "n_clips": 359,
+  "n_scored": 359,
+  "n_classes_trained": 85,
+  "n_classes_in_test": 45,
+  "n_classes_unseen_in_train": 0,
+  "top1": 0.5097,
+  "top5": 0.7437,
+  "mean_clips_per_test_class": 8.0,
+  "per_class": {
+    "135": {
+      "n": 7,
+      "top1": 7,
+      "top5": 7
+    },
+    "136": {
+      "n": 8,
+      "top1": 8,
+      "top5": 8
+    },
+    "137": {
+      "n": 8,
+      "top1": 6,
+      "top5": 7
+    },
+    "141": {
+      "n": 8,
+      "top1": 8,
+      "top5": 8
+    },
+    "147": {
+      "n": 8,
+      "top1": 4,
+      "top5": 8
+    },
+    "148": {
+      "n": 8,
+      "top1": 3,
+      "top5": 8
+    },
+    "149": {
+      "n": 8,
+      "top1": 8,
+      "top5": 8
+    },
+    "157": {
+      "n": 8,
+      "top1": 8,
+      "top5": 8
+    },
+    "159": {
+      "n": 8,
+      "top1": 6,
+      "top5": 8
+    },
+    "160": {
+      "n": 8,
+      "top1": 6,
+      "top5": 7
+    },
+    "161": {
+      "n": 8,
+      "top1": 3,
+      "top5": 8
+    },
+    "162": {
+      "n": 8,
+      "top1": 8,
+      "top5": 8
+    },
+    "163": {
+      "n": 8,
+      "top1": 8,
+      "top5": 8
+    },
+    "164": {
+      "n": 8,
+      "top1": 5,
+      "top5": 8
+    },
+    "165": {
+      "n": 8,
+      "top1": 0,
+      "top5": 2
+    },
+    "166": {
+      "n": 8,
+      "top1": 0,
+      "top5": 5
+    },
+    "169": {
+      "n": 8,
+      "top1": 8,
+      "top5": 8
+    },
+    "170": {
+      "n": 8,
+      "top1": 8,
+      "top5": 8
+    },
+    "173": {
+      "n": 8,
+      "top1": 0,
+      "top5": 0
+    },
+    "174": {
+      "n": 8,
+      "top1": 2,
+      "top5": 8
+    },
+    "175": {
+      "n": 8,
+      "top1": 0,
+      "top5": 2
+    },
+    "181": {
+      "n": 8,
+      "top1": 0,
+      "top5": 2
+    },
+    "182": {
+      "n": 8,
+      "top1": 5,
+      "top5": 8
+    },
+    "183": {
+      "n": 8,
+      "top1": 1,
+      "top5": 8
+    },
+    "189": {
+      "n": 8,
+      "top1": 0,
+      "top5": 0
+    },
+    "190": {
+      "n": 8,
+      "top1": 8,
+      "top5": 8
+    },
+    "191": {
+      "n": 8,
+      "top1": 5,
+      "top5": 8
+    },
+    "192": {
+      "n": 8,
+      "top1": 6,
+      "top5": 8
+    },
+    "193": {
+      "n": 8,
+      "top1": 0,
+      "top5": 2
+    },
+    "194": {
+      "n": 8,
+      "top1": 0,
+      "top5": 0
+    },
+    "195": {
+      "n": 8,
+      "top1": 5,
+      "top5": 7
+    },
+    "196": {
+      "n": 8,
+      "top1": 5,
+      "top5": 5
+    },
+    "197": {
+      "n": 8,
+      "top1": 1,
+      "top5": 1
+    },
+    "198": {
+      "n": 8,
+      "top1": 0,
+      "top5": 0
+    },
+    "199": {
+      "n": 8,
+      "top1": 5,
+      "top5": 8
+    },
+    "200": {
+      "n": 8,
+      "top1": 7,
+      "top5": 8
+    },
+    "202": {
+      "n": 8,
+      "top1": 3,
+      "top5": 7
+    },
+    "203": {
+      "n": 8,
+      "top1": 3,
+      "top5": 5
+    },
+    "204": {
+      "n": 8,
+      "top1": 6,
+      "top5": 8
+    },
+    "207": {
+      "n": 8,
+      "top1": 8,
+      "top5": 8
+    },
+    "208": {
+      "n": 8,
+      "top1": 6,
+      "top5": 6
+    },
+    "216": {
+      "n": 8,
+      "top1": 0,
+      "top5": 6
+    },
+    "217": {
+      "n": 8,
+      "top1": 0,
+      "top5": 3
+    },
+    "218": {
+      "n": 8,
+      "top1": 3,
+      "top5": 5
+    },
+    "223": {
+      "n": 8,
+      "top1": 0,
+      "top5": 4
+    }
+  },
+  "worst_classes": [
+    {
+      "sign_id": 165,
+      "n": 8,
+      "top1": 0,
+      "top5": 2,
+      "top1_rate": 0.0
+    },
+    {
+      "sign_id": 166,
+      "n": 8,
+      "top1": 0,
+      "top5": 5,
+      "top1_rate": 0.0
+    },
+    {
+      "sign_id": 173,
+      "n": 8,
+      "top1": 0,
+      "top5": 0,
+      "top1_rate": 0.0
+    },
+    {
+      "sign_id": 175,
+      "n": 8,
+      "top1": 0,
+      "top5": 2,
+      "top1_rate": 0.0
+    },
+    {
+      "sign_id": 181,
+      "n": 8,
+      "top1": 0,
+      "top5": 2,
+      "top1_rate": 0.0
+    },
+    {
+      "sign_id": 189,
+      "n": 8,
+      "top1": 0,
+      "top5": 0,
+      "top1_rate": 0.0
+    },
+    {
+      "sign_id": 193,
+      "n": 8,
+      "top1": 0,
+      "top5": 2,
+      "top1_rate": 0.0
+    },
+    {
+      "sign_id": 194,
+      "n": 8,
+      "top1": 0,
+      "top5": 0,
+      "top1_rate": 0.0
+    },
+    {
+      "sign_id": 198,
+      "n": 8,
+      "top1": 0,
+      "top5": 0,
+      "top1_rate": 0.0
+    },
+    {
+      "sign_id": 216,
+      "n": 8,
+      "top1": 0,
+      "top5": 6,
+      "top1_rate": 0.0
+    },
+    {
+      "sign_id": 217,
+      "n": 8,
+      "top1": 0,
+      "top5": 3,
+      "top1_rate": 0.0
+    },
+    {
+      "sign_id": 223,
+      "n": 8,
+      "top1": 0,
+      "top5": 4,
+      "top1_rate": 0.0
+    },
+    {
+      "sign_id": 183,
+      "n": 8,
+      "top1": 1,
+      "top5": 8,
+      "top1_rate": 0.125
+    },
+    {
+      "sign_id": 197,
+      "n": 8,
+      "top1": 1,
+      "top5": 1,
+      "top1_rate": 0.125
+    },
+    {
+      "sign_id": 174,
+      "n": 8,
+      "top1": 2,
+      "top5": 8,
+      "top1_rate": 0.25
+    }
+  ],
+  "top_confusions": [
+    {
+      "true_sign_id": 198,
+      "predicted_sign_id": 116,
+      "count": 8
+    },
+    {
+      "true_sign_id": 216,
+      "predicted_sign_id": 88,
+      "count": 7
+    },
+    {
+      "true_sign_id": 223,
+      "predicted_sign_id": 135,
+      "count": 7
+    },
+    {
+      "true_sign_id": 166,
+      "predicted_sign_id": 80,
+      "count": 6
+    },
+    {
+      "true_sign_id": 174,
+      "predicted_sign_id": 191,
+      "count": 6
+    },
+    {
+      "true_sign_id": 194,
+      "predicted_sign_id": 107,
+      "count": 6
+    },
+    {
+      "true_sign_id": 148,
+      "predicted_sign_id": 116,
+      "count": 5
+    },
+    {
+      "true_sign_id": 181,
+      "predicted_sign_id": 132,
+      "count": 5
+    },
+    {
+      "true_sign_id": 183,
+      "predicted_sign_id": 160,
+      "count": 5
+    },
+    {
+      "true_sign_id": 193,
+      "predicted_sign_id": 195,
+      "count": 5
+    },
+    {
+      "true_sign_id": 197,
+      "predicted_sign_id": 199,
+      "count": 5
+    },
+    {
+      "true_sign_id": 147,
+      "predicted_sign_id": 130,
+      "count": 4
+    },
+    {
+      "true_sign_id": 161,
+      "predicted_sign_id": 104,
+      "count": 4
+    },
+    {
+      "true_sign_id": 173,
+      "predicted_sign_id": 198,
+      "count": 4
+    },
+    {
+      "true_sign_id": 189,
+      "predicted_sign_id": 218,
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "weights": "artifacts/core_n45/sign_gru.pt",
+  "test_dir": "/downloads/karsl/c_test_n45_v2",
+  "test_signers": [
+    "02"
+  ],
+  "n_clips": 71,
+  "n_scored": 71,
+  "n_classes_trained": 45,
+  "n_classes_in_test": 9,
+  "n_classes_unseen_in_train": 0,
+  "top1": 0.7465,
+  "top5": 0.9859,
+  "mean_clips_per_test_class": 7.9,
+  "per_class": {
+    "135": {
+      "n": 7,
+      "top1": 7,
+      "top5": 7
+    },
+    "136": {
+      "n": 8,
+      "top1": 8,
+      "top5": 8
+    },
+    "137": {
+      "n": 8,
+      "top1": 5,
+      "top5": 7
+    },
+    "141": {
+      "n": 8,
+      "top1": 8,
+      "top5": 8
+    },
+    "147": {
+      "n": 8,
+      "top1": 3,
+      "top5": 8
+    },
+    "148": {
+      "n": 8,
+      "top1": 3,
+      "top5": 8
+    },
+    "149": {
+      "n": 8,
+      "top1": 8,
+      "top5": 8
+    },
+    "157": {
+      "n": 8,
+      "top1": 8,
+      "top5": 8
+    },
+    "159": {
+      "n": 8,
+      "top1": 3,
+      "top5": 8
+    }
+  },
+  "worst_classes": [
+    {
+      "sign_id": 147,
+      "n": 8,
+      "top1": 3,
+      "top5": 8,
+      "top1_rate": 0.375
+    },
+    {
+      "sign_id": 148,
+      "n": 8,
+      "top1": 3,
+      "top5": 8,
+      "top1_rate": 0.375
+    },
+    {
+      "sign_id": 159,
+      "n": 8,
+      "top1": 3,
+      "top5": 8,
+      "top1_rate": 0.375
+    },
+    {
+      "sign_id": 137,
+      "n": 8,
+      "top1": 5,
+      "top5": 7,
+      "top1_rate": 0.625
+    },
+    {
+      "sign_id": 136,
+      "n": 8,
+      "top1": 8,
+      "top5": 8,
+      "top1_rate": 1.0
+    },
+    {
+      "sign_id": 141,
+      "n": 8,
+      "top1": 8,
+      "top5": 8,
+      "top1_rate": 1.0
+    },
+    {
+      "sign_id": 149,
+      "n": 8,
+      "top1": 8,
+      "top5": 8,
+      "top1_rate": 1.0
+    },
+    {
+      "sign_id": 157,
+      "n": 8,
+      "top1": 8,
+      "top5": 8,
+      "top1_rate": 1.0
+    },
+    {
+      "sign_id": 135,
+      "n": 7,
+      "top1": 7,
+      "top5": 7,
+      "top1_rate": 1.0
+    }
+  ],
+  "top_confusions": [
+    {
+      "true_sign_id": 148,
+      "predicted_sign_id": 116,
+      "count": 5
+    },
+    {
+      "true_sign_id": 159,
+      "predicted_sign_id": 116,
+      "count": 4
+    },
+    {
+      "true_sign_id": 147,
+      "predicted_sign_id": 130,
+      "count": 3
+    },
+    {
+      "true_sign_id": 137,
+      "predicted_sign_id": 136,
+      "count": 1
+    },
+    {
+      "true_sign_id": 137,
+      "predicted_sign_id": 93,
+      "count": 1
+    },
+    {
+      "true_sign_id": 137,
+      "predicted_sign_id": 110,
+      "count": 1
+    },
+    {
+      "true_sign_id": 147,
+      "predicted_sign_id": 137,
+      "count": 1
+    },
+    {
+      "true_sign_id": 147,
+      "predicted_sign_id": 101,
+      "count": 1
+    },
+    {
+      "true_sign_id": 159,
+      "predicted_sign_id": 148,
+      "count": 1
+    }
+  ]
+}

@@ -46,6 +46,25 @@ Three things this settles:
 3. **It is still 32 points short of the 80 percent target.** A curated vocabulary alone does not
    get there, and saying otherwise would be dressing up a 47.7 as a win.
 
+## Accuracy against vocabulary size
+
+Same recipe each time, closed set, signer 02 held out, trained on signers 01 and 03:
+
+| Closed set | Signs trained | Signs actually in the held-out shards | Test clips | Top-1 | Top-5 |
+|---|---|---|---|---|---|
+| numbers + clinical | 45 | 9 | 71 | 74.7% | 98.6% |
+| + body, actions, people | 85 | 45 | 359 | 51.0% | 74.4% |
+| full core set | 145 | 105 | 835 | 47.7% | 73.3% |
+
+Read the 45-sign row with suspicion: signer 02's held-out shards contain only 9 of those 45
+signs, so that 74.7 percent is 71 clips over 9 classes and it is not a product number. The
+honest comparison is 85 signs at 51.0 percent against 145 signs at 47.7 percent, which says
+vocabulary size is worth a few points, not thirty.
+
+One encouraging detail: at 85 signs the top-5 is 74.4 percent while top-1 is 51.0. The model
+usually has the right answer nearby, so a better confidence model and a "did you mean" step could
+carry real product value even at this accuracy.
+
 ## What that means for the plan
 
 The remaining gap is signer coverage and temporal modelling, in that order:
