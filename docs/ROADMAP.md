@@ -11,6 +11,27 @@ visual is built.
 - First model: 65 KArSL signs, 85.3 percent top-1 on held-out recordings of one signer. Superseded by the 502-sign model.
 - Inference API with four routes, tested.
 
+## Toward 80-85 percent signer-independent top-1
+
+The product owner's target is 80 to 85 percent top-1 on a signer never seen in training, with 90
+percent as the stretch. Every number below is the held-out figure, measured, not projected.
+
+| Stage | What changed | Held-out top-1 | Held-out top-5 | Status |
+|---|---|---|---|---|
+| v0.2 | 502 signs, 258 landmarks, signers 01+02, held out 03 | 28.9% | 50.4% | done, superseded |
+| v0.3 (A) | + 46 handshape numbers (finger angles, palm normal) | 37.0% | 60.5% | done, shipped |
+| A check | same model, held out signer 02 instead, trained 01+03 | 33.1% | 60.4% | done, confirms the number is not one person |
+| B (core set) | closed set of 145 curated high-utility signs | 47.7% | 73.3% | done, 32 points under target |
+| C | accuracy vs vocabulary size at 45, 86, 145 signs | measuring | | in progress |
+| D | more signers through the recording page, then full 502 | not started | | blocked on signer coverage |
+
+Stage D is the one that closes the gap. Two training signers per class, 20 to 40 clips each, is
+what caps a new person at 33 to 47 percent; no feature or architecture change fixes that on its
+own. The recording page is therefore part of the plan, not an afterthought: a plain functional
+page, no design decisions, that records a new signer doing the core vocabulary in fixed
+conditions, checks the landmarks and the label as it goes, and exports the same clip format the
+pipeline trains on.
+
 ## Phase 1, weeks 1 to 3: model that deserves the name
 
 - Done: all 502 KArSL signs extracted, 13,557 clips, signers 01 and 02.
