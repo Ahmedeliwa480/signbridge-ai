@@ -49,10 +49,12 @@ Training-signer validation accuracy in every one of these runs is 99 to 100 perc
 not underfitting the people it has seen; it is memorising them. That is the whole problem.
 
 
-## Result 3: inference-time averaging does not help, the ensemble does
+## Result 3: inference-time averaging does not help, and the ensemble gain did not replicate
 
-Same held-out signer (02), same 145 signs, two trained models. `ml/tta_eval.py` averages the
-prediction over five nearby 8-frame windows, which was the obvious free win to try.
+Same 145 signs, `ml/tta_eval.py`, which averages the prediction over five nearby 8-frame windows
+and can also average several trained models.
+
+Held-out signer 02, 835 test clips:
 
 | Configuration | Top-1 | Top-5 |
 |---|---|---|
@@ -61,9 +63,24 @@ prediction over five nearby 8-frame windows, which was the obvious free win to t
 | Two models, one window each | 51.7% | 78.2% |
 | Two models, averaged over 5 windows | 51.5% | 78.6% |
 
-Time-shift averaging changes nothing on top-1 and slightly hurts top-5, so it is not worth the
-extra inference cost. Averaging two models is worth about 1.3 points and is what to ship if the
-extra forward pass is acceptable.
+Held-out signer 03, 529 test clips, same recipe, two fresh seeds:
+
+| Configuration | Top-1 | Top-5 |
+|---|---|---|
+| One model, one window | 43.3% | 68.6% |
+| One model, averaged over 5 windows | 43.1% | 68.4% |
+| Two models, one window each | 40.8% | 71.6% |
+| Two models, averaged over 5 windows | 41.0% | 71.1% |
+
+Time-shift averaging changes nothing on either signer, so it is not worth the extra inference
+cost. The two-model ensemble gained 1.3 points on signer 02 and lost 2.5 on signer 03, so the
+ensemble gain does not replicate and should not be claimed.
+
+The same caution applies to the augmentation result above: the second seed of the same
+configuration on held-out signer 03 scored 36.1 percent against 43.3 for the first, a 7-point
+spread from the random seed alone. On 500 to 800 test clips, differences under about 4 points are
+noise. The signer-count effect, worth 15 to 25 points, is far outside that. The augmentation and
+ensembling effects are not.
 
 ## What this means for the 80 to 85 percent target
 
