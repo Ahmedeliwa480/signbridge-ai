@@ -80,6 +80,16 @@ extra training signer was worth about 20. Training-signer validation accuracy is
 in all of these runs, so the failure is memorisation of the people in the training set, not
 underfitting. Numbers, splits and reproduction commands: `docs/SIGNER_SCALING.md`.
 
+With five seeds per configuration the mean is 48.5 percent on held-out signer 02 (spread 45.6 to
+49.8) and 38.8 percent on signer 03 (spread 36.1 to 43.3), so the honest headline for the core
+vocabulary is 43.6 percent pooled, not the best single run.
+
+The model also reports a confidence and an abstain flag, and the app is meant to ask for a repeat
+when it is unsure. That changes what can be promised: at the shipped threshold the model answers
+about 37 percent of core-vocabulary clips at roughly 80 percent precision, and about 16 percent of
+full-vocabulary clips at the same precision (`docs/SELECTIVE.md`). A raw 80 percent on every
+attempt is not what this card claims.
+
 Consequence for anyone reading this card: 80 to 85 percent is not reachable with two training
 signers, and no published number here should be read as if it were.
 
