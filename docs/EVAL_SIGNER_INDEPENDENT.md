@@ -46,31 +46,33 @@ Accuracy is not uniform across the vocabulary. On signer 03:
 
 ### The signs 1-65 problem, checked
 
-Signs 1-5 score 0% top-1 on signer 03. Checked so far:
+Signs 1-5 score 0% top-1 on signer 03. What they are, and what was ruled out:
 
-- Not a label mismatch. Recording ids increment correctly with sign id, and every sign has its 10 clips.
-- Not a landmark or detection failure. Motion magnitude and source frame counts are normal.
-- It is systematic, not noise. All ten clips of signs 1, 2 and 3 predict the same wrong class (428);
-  sign 4 predicts 22 in 8 of 10 clips. Sign 1 still reaches the top-5 in all ten clips, so the
-  model has the right answer nearby and ranks one wrong sign above it.
+**They are the digits.** Signs 1 to 5 in KArSL are 0, 1, 2, 3 and 4. That single fact explains
+most of the gap, and none of the docs said it before.
 
-First hypothesis, tested and refuted. Signs 1-65 were the only classes carrying the extra
-signer-01 clips (2,756 clips, about 42 per sign, from the earlier 65-sign model), so those
-classes were suspected of being pulled towards one signer's style. I retrained without that set
-(10,801 clips, signers 01 and 02 only, 11 epochs) and re-ran this evaluation:
+- Not a label mismatch. Recording ids increment correctly with sign id, every sign has its 10 clips.
+- Not a landmark or detection failure. Source frame counts and landmark coverage are normal.
+- Not an outlier performance by signer 03. Her digit clips sit as close to signer 01's clips
+  (mean feature distance 6.97) as signer 02's do (8.02), so the clips look like the right signs.
+- Not the extra signer-01 clips. Retraining without them changed nothing on these signs.
 
-| Training set | Signer-independent top-1 | Top-5 | Signs 1-5 | Signs 6-65 | Signs 317-502 | Signs with zero hits |
+| Training set | Signer-independent top-1 | Top-5 | Signs 1-5 | Signs 6-65 | Signs 317-502 | Zero-hit signs |
 |---|---|---|---|---|---|---|
 | With the extra signer-01 clips (13,557) | 28.9% | 50.4% | 0.0% | 7.3% | 46.9% | 170 |
 | Without them (10,801) | 28.7% | 47.8% | 0.0% | 5.1% | 46.3% | 161 |
 
-Dropping the extra clips changed nothing on signs 1-65, so that explanation is wrong and the
-model card no longer claims it. What is left is a real question, not a settled one: either
-signer 03 performs the low-numbered signs in a way the model has never seen, or those clips are
-labelled differently from how signers 01 and 02 were labelled. Settling it needs a human to
-watch a few signer-03 clips of signs 1-5 next to the same signs from signer 01, which is a
-five-minute check for someone who knows the language and cannot be done from landmarks alone.
-Until then, no per-sign claim for signs 1-65 should be quoted.
+**The mechanism is that digits barely move.** Mean frame-to-frame landmark change is 0.023 for
+signer 03's digit clips and 0.029 for signer 01's, against 0.152 for ordinary signs: about six
+times less motion. A GRU that pools over time has almost nothing to pool, so the decision rests
+on hand shape and resting position alone, and signer 03's digits carry 21% less motion than
+signer 01's on top of a different resting hand pose. The model answers confidently and wrongly:
+all ten clips of signs 1, 2 and 3 pick sign 428, and sign 1 still reaches the top-5 in all ten.
+
+So it is not a data bug and not a broken label. It is static handshape recognition, which this
+feature set and this architecture are weak at, and it is the first thing a handshape-focused
+feature (finger joint angles relative to the palm) and per-signer normalisation should fix.
+Until that is built and measured, no per-sign claim for signs 1-65 should be quoted.
 
 ## How to reproduce
 

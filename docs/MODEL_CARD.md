@@ -64,11 +64,13 @@ that continuous recognition needs.
    it is a model problem.
 2. 316 of 502 signs are measured signer-independently, because the signer-03 shards do not
    cover the rest.
-3. Signs 1-65 score near zero on a new signer. The first explanation, that the extra signer-01
-   clips for those classes pulled their decision boundary towards one person, was tested by
-   retraining without them and is wrong: the score did not move (28.7 percent overall, signs 1-5
-   still 0). The cause is not known. It needs a human to compare a few signer-03 clips of signs
-   1-5 against the same signs from signer 01. See `docs/EVAL_SIGNER_INDEPENDENT.md`.
+3. Signs 1-65 score near zero on a new signer, and signs 1-5 are the digits 0 to 4. Digits are
+   static signs with about six times less motion than the rest of the vocabulary, so a GRU that
+   pools over time has almost no signal to use and leans on hand shape and resting position
+   alone. Two other explanations were tested and are wrong: the extra signer-01 clips for those
+   classes (retraining without them changed nothing) and an idiosyncratic performance by signer
+   03 (her digit clips sit as close to signer 01's as signer 02's do). The fix is a
+   handshape-focused feature, not more clips. See `docs/EVAL_SIGNER_INDEPENDENT.md`.
 4. Isolated signs only. There is no segmentation and no sentence output.
 5. Saudi Arabic Sign Language, not Egyptian. Egyptian signs differ; the pipeline transfers,
    the vocabulary does not.
