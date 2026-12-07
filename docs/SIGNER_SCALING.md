@@ -41,9 +41,10 @@ Same held-out signer (02), same 145 signs, two training signers:
 | Same, twice the augmentation strength | 50.4% | 77.6% |
 | Two seeds of the stronger augmentation, softmax averaged | 51.7% | 78.2% |
 
-So: longer training with augmentation is worth about +2.6 points, doubling the augmentation
-strength is worth nothing measurable, and a two-model ensemble is worth another +1.4. Everything
-in this table together is worth about 4 points. One extra training signer is worth about 20.
+So, read at face value: longer training with augmentation is worth about +2.6 points,
+doubling the augmentation strength nothing measurable, and a two-model ensemble another +1.4.
+Read against the measured noise in Result 4, none of those differences are established. One
+extra training signer is worth about 20 points, which is far outside the noise.
 
 Training-signer validation accuracy in every one of these runs is 99 to 100 percent. The model is
 not underfitting the people it has seen; it is memorising them. That is the whole problem.
@@ -82,6 +83,30 @@ spread from the random seed alone. On 500 to 800 test clips, differences under a
 noise. The signer-count effect, worth 15 to 25 points, is far outside that. The augmentation and
 ensembling effects are not.
 
+## Result 4: the noise floor, measured with five seeds per configuration
+
+Everything above was one seed per configuration. To know which differences are real, run the same
+configuration five times and change nothing but the random seed. Same 145 signs, same features,
+same 30 epochs, same augmentation.
+
+| Held-out signer | Test clips | Seeds | Mean top-1 | Spread | Mean top-5 |
+|---|---|---|---|---|---|
+| 02 | 835 | 5 | 48.5% | 45.6 to 49.8, sd 1.5 | 76.2% |
+| 03 | 529 | 5 | 38.8% | 36.1 to 43.3, sd 2.5 | 69.1% |
+
+Pooled over both signers, the honest headline for this model on the 145-sign core vocabulary is
+**43.6 percent top-1**, with a run-to-run spread of roughly 3 points and a 10-point difference
+between which signer is held out.
+
+What that does to the earlier results:
+
+- The augmentation gain (+2.6) and the ensemble gain (+1.3) are inside the noise. Do not claim
+  them, and do not spend inference budget on the ensemble for accuracy reasons alone.
+- The earlier single-seed 50.3 percent on signer 02 was a good seed. The five-seed mean is 48.5.
+  The published number should be the mean with its spread, not the best seed.
+- The signer-count effect survives comfortably: 17 to 28 percent with one training signer against
+  39 to 50 with two, measured on two different held-out people.
+
 ## What this means for the 80 to 85 percent target
 
 Each additional training signer has been worth roughly +15 to +22 points so far, and the curve has
@@ -102,5 +127,7 @@ Concretely, the next measurements to run, in order:
 3. Repeat the signer-count curve as signers arrive, and publish the curve rather than a single
    number.
 
-Until then the published held-out figure stays at 50.3 percent for the core vocabulary and 33.1
-percent for the full 502-sign vocabulary, both labelled with their signer and split.
+Until then the published held-out figure is 48.5 percent top-1 on signer 02 and 38.8 percent on
+signer 03 for the core vocabulary (five seeds each, spread about 3 points), 43.6 percent pooled,
+and 33.1 percent for the full 502-sign vocabulary. Every one of them is labelled with its
+signer and split.
