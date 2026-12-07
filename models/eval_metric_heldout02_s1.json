@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "train": "/downloads/karsl/c_train_v2",
+    "test": "/downloads/karsl/c_test_v2",
+    "feat_dim": 306,
+    "n_train_fit": 2342,
+    "n_val": 417,
+    "n_test": 835,
+    "n_classes": 145,
+    "train_signers": [
+      "01",
+      "03"
+    ],
+    "test_signers": [
+      "02"
+    ]
+  },
+  "results": [
+    {
+      "seed": 1,
+      "test_top1": 0.4814,
+      "test_top5": 0.7892
+    }
+  ],
+  "mean": {
+    "test_top1": 0.4814,
+    "test_top5": 0.7892
+  }
+}

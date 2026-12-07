@@ -139,6 +139,26 @@ So the learned temporal model is worth about 18 points over the metric shortcut,
 standardisation does not rescue the shortcut. The complexity is justified; the problem is the
 number of people in the training set, not the model family.
 
+## Result 6: metric learning ties on top-1 and improves top-5 slightly
+
+The softmax classifier is 99 to 100 percent accurate on its training signers, which is what
+memorising people looks like. The most plausible single fix is to change the objective so that a
+signer-specific shortcut earns nothing: a supervised contrastive loss that pulls clips of the same
+sign together and pushes different signs apart, then nearest-class-prototype classification.
+`ml/metric_learn.py` implements it with the same features, split and protocol.
+
+Held-out signer 02, 145 signs, 835 clips, three seeds at 40 epochs:
+
+| Method | Top-1 | Top-5 |
+|---|---|---|
+| Softmax GRU, five-seed mean | 48.5% | 76.2% |
+| Contrastive embedding, three-seed mean | 48.3% | 78.8% |
+
+Top-1 is a tie inside the noise. Top-5 is about 2.6 points better, which matters if the interface
+offers the user a short list rather than a single guess, and the embedding also gives a natural
+distance for "this looks unlike anything I know", which is what the abstain gate needs. It is not a
+route to 80 to 85 percent either.
+
 ## What this means for the 80 to 85 percent target
 
 Each additional training signer has been worth roughly +15 to +22 points so far, and the curve has
