@@ -1,0 +1,17 @@
+{
+  "train_dir": "/downloads/karsl/c_train_v2",
+  "test_dir": "/downloads/karsl/c_test_v2",
+  "n_train": 2759,
+  "n_test": 835,
+  "n_classes": 145,
+  "train_signers": [
+    "01",
+    "03"
+  ],
+  "test_signers": [
+    "02"
+  ],
+  "signer_norm": true,
+  "top1": 0.2695,
+  "top5": 0.4539
+}

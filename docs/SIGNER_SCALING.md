@@ -107,6 +107,25 @@ What that does to the earlier results:
 - The signer-count effect survives comfortably: 17 to 28 percent with one training signer against
   39 to 50 with two, measured on two different held-out people.
 
+## Result 5: a classifier with no training does much worse, so the temporal model earns its place
+
+The GRU memorises the training signers, so it was fair to ask whether a method that cannot memorise
+people at all would do better on a new one. `ml/prototype.py` pools each clip into a fixed vector
+(mean and standard deviation of every column over time), standardises with the training statistics,
+and classifies by nearest class centroid. No gradients, no epochs.
+
+Held-out signer 02, 145 signs, 835 clips:
+
+| Method | Top-1 | Top-5 |
+|---|---|---|
+| Nearest centroid, training statistics | 30.5% | 50.5% |
+| Nearest centroid, per-signer statistics | 27.0% | 45.4% |
+| GRU, five-seed mean | 48.5% | 76.2% |
+
+So the learned temporal model is worth about 18 points over the metric shortcut, and per-signer
+standardisation does not rescue the shortcut. The complexity is justified; the problem is the
+number of people in the training set, not the model family.
+
 ## What this means for the 80 to 85 percent target
 
 Each additional training signer has been worth roughly +15 to +22 points so far, and the curve has
