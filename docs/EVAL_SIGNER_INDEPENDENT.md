@@ -74,6 +74,13 @@ feature set and this architecture are weak at, and it is the first thing a hands
 feature (finger joint angles relative to the palm) and per-signer normalisation should fix.
 Until that is built and measured, no per-sign claim for signs 1-65 should be quoted.
 
+### What fixed part of it: handshape features
+
+Adding finger joint angles relative to the palm, fingertip distances and the palm normal (46
+numbers per frame, `docs/HANDSHAPE.md`) lifted the held-out signer from 29.4 to 37.0 percent
+top-1 at matched epochs, and signs 1-5 from 0 to 30 percent. Signs 6-65 went from 5.7 to 22.1
+percent. The signs are still the hardest family in the vocabulary; they are no longer broken.
+
 ## How to reproduce
 
 ```

@@ -99,6 +99,10 @@ def main():
     if not items:
         raise SystemExit(f"no clips in {args.pose_dir}")
 
+    # feature width comes from the data, so the v1 (258) and v2 (302) contracts both train
+    with np.load(items[0][0], allow_pickle=False) as _z:
+        feat_dim = int(_z["features"].shape[1])
+
     sign_ids = sorted({sid for _, sid, _, _ in items})
     label_index = {sid: i for i, sid in enumerate(sign_ids)}
     signers = sorted({s for *_, s in items})
@@ -119,7 +123,7 @@ def main():
     train_dl = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, num_workers=0)
     val_dl = DataLoader(val_ds, batch_size=args.batch_size, shuffle=False, num_workers=0)
 
-    model = SignGRU(n_classes=len(sign_ids))
+    model = SignGRU(n_classes=len(sign_ids), feat_dim=feat_dim)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs)
     loss_fn = nn.CrossEntropyLoss(label_smoothing=0.05)
@@ -172,6 +176,7 @@ def main():
     metrics = {
         "pose_dir": args.pose_dir,
         "signers": signers,
+        "feat_dim": feat_dim,
         "n_classes": len(sign_ids),
         "n_clips": len(items),
         "n_train": len(train_items),
@@ -184,12 +189,12 @@ def main():
     with open(os.path.join(args.out_dir, "metrics.json"), "w", encoding="utf-8") as fh:
         json.dump(metrics, fh, indent=2)
 
-    torch.save({"state_dict": model.state_dict(), "sign_ids": sign_ids, "feat_dim": 258},
+    torch.save({"state_dict": model.state_dict(), "sign_ids": sign_ids, "feat_dim": feat_dim},
                os.path.join(args.out_dir, "sign_gru.pt"))
 
     # ONNX export on a fixed 8-frame window so the browser and the API agree
     model.eval()
-    dummy = torch.zeros(1, 8, 258)
+    dummy = torch.zeros(1, 8, feat_dim)
     torch.onnx.export(
         model, dummy, os.path.join(args.out_dir, "sign_gru.onnx"),
         input_names=["landmarks"], output_names=["logits"],

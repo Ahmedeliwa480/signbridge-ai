@@ -50,6 +50,19 @@ Accuracy is not uniform across the vocabulary. On signer 03, top-1 is 0 percent 
 170 of the 316 tested signs score zero. The signs 1-65 problem and what has been checked so far
 are written up in `docs/EVAL_SIGNER_INDEPENDENT.md`.
 
+## v2 experiment: handshape features
+
+The digits (signs 1-5, which are 0-4) fail on a new signer because they are static, so the model
+has only hand position to work with. Adding 46 finger-geometry numbers per frame, derived from
+the stored landmarks, moves the held-out signer from 29.4 to 37.0 percent top-1 and 49.8 to 60.5
+percent top-5 at matched epochs, and takes the digits from 0 to 30 percent. Per-signer
+normalisation on top of that helps the low-motion classes and costs the high-motion ones, netting
+slightly lower overall. Full table, layout and caveats: `docs/HANDSHAPE.md`.
+
+The default shipped model in `models/` is still the 258-feature v1, so the API contract has not
+changed under anyone's feet. Moving the API to v2 is the next step and will land as one change
+with its own evaluation.
+
 ## Architecture
 
 LayerNorm over the 258 input features, two-layer bidirectional GRU (hidden 128), additive

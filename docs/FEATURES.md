@@ -13,6 +13,14 @@ contract; `ml/extract_landmarks.py` and `services/api/video.py` both implement i
 
 Total 258 float32.
 
+## v2 extension (optional, 306 numbers)
+
+`ml/handshape.py` appends 46 numbers derived from the same landmarks: 15 finger joint angles per
+hand, 4 fingertip-to-wrist distances per hand, 3 palm-normal terms per hand, and one validity
+flag per hand. Two further columns mark whether per-signer normalisation was applied. The first
+258 columns keep the layout above, so v1 consumers keep working. Layout table and measurements:
+`docs/HANDSHAPE.md`.
+
 ## Normalisation
 
 1. Pose landmark indices 11 (left shoulder) and 12 (right shoulder) define the body frame.

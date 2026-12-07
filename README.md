@@ -17,6 +17,7 @@ and their design choices are not made yet.
 | Research and dataset/licence audit | Done, sourced, in `docs/RESEARCH.md` and `docs/DATA_AUDIT.md` |
 | Landmark pipeline | Done: MediaPipe pose plus both hands, 258 features per frame, shoulder-normalised |
 | Isolated sign model | 502 KArSL-502 signs, trained on signers 01+02: **28.9 percent top-1 / 50.4 percent top-5 on 316 signs from a signer never seen in training** (signer 03). Same-signer validation reads 96.9 percent, but that is memorisation-prone and is not the claim. See docs/EVAL_SIGNER_INDEPENDENT.md |
+| Handshape features (v2, evaluated, not yet the default model) | 46 extra numbers per frame: finger joint angles relative to the palm, fingertip distances, palm normal, per-hand validity. **37.0 percent top-1 / 60.5 percent top-5** on the same held-out signer, up from 29.4 / 49.8 at matched epochs, and the digit signs move off zero. See docs/HANDSHAPE.md |
 | ONNX export | Done: 12 KB graph plus a 2.9 MB external weights file, runs on CPU in milliseconds |
 | Inference API | Done: `/health`, `/v1/labels`, `/v1/recognize/landmarks`, `/v1/recognize/video` |
 | Arabic speech to text | Done: faster-whisper on CPU, local, no key. `POST /v1/speech/transcribe`. Measured limits in `docs/SPEECH.md` |
