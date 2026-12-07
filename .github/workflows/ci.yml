@@ -26,5 +26,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install numpy onnxruntime fastapi httpx
+      # python-multipart is required by the upload endpoints; without it the app raises at import
+      - run: pip install numpy onnxruntime fastapi httpx python-multipart
       - run: python tests/test_speech_api.py
