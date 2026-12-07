@@ -1,94 +1,103 @@
 {
-  "pose_dir": "<local extraction directory>",
+  "pose_dir": "/downloads/karsl/train_all",
   "signers": [
-    "01"
+    "01",
+    "02"
   ],
-  "n_classes": 65,
-  "n_clips": 2756,
-  "n_train": 2361,
-  "n_val": 395,
-  "best_val_top1": 0.8532,
-  "best_val_top5": 0.9899,
+  "n_classes": 502,
+  "n_clips": 13557,
+  "n_train": 11578,
+  "n_val": 1979,
+  "best_val_top1": 0.9687,
+  "best_val_top5": 0.9975,
   "history": [
     {
       "epoch": 1,
-      "train_loss": 3.8901,
-      "train_top1": 0.0665,
-      "val_top1": 0.1089,
-      "val_top5": 0.3241,
-      "seconds": 1.6
+      "train_loss": 4.6133,
+      "train_top1": 0.1302,
+      "val_top1": 0.3754,
+      "val_top5": 0.67,
+      "seconds": 8.0
     },
     {
       "epoch": 2,
-      "train_loss": 3.1548,
-      "train_top1": 0.1745,
-      "val_top1": 0.2759,
-      "val_top5": 0.6734,
-      "seconds": 1.5
+      "train_loss": 2.3199,
+      "train_top1": 0.5376,
+      "val_top1": 0.6806,
+      "val_top5": 0.8792,
+      "seconds": 7.9
     },
     {
       "epoch": 3,
-      "train_loss": 2.5189,
-      "train_top1": 0.3359,
-      "val_top1": 0.3823,
-      "val_top5": 0.7797,
-      "seconds": 1.6
+      "train_loss": 1.5505,
+      "train_top1": 0.7417,
+      "val_top1": 0.7974,
+      "val_top5": 0.9338,
+      "seconds": 8.1
     },
     {
       "epoch": 4,
-      "train_loss": 2.0643,
-      "train_top1": 0.449,
-      "val_top1": 0.5316,
-      "val_top5": 0.8456,
-      "seconds": 1.6
+      "train_loss": 1.2176,
+      "train_top1": 0.842,
+      "val_top1": 0.8545,
+      "val_top5": 0.9687,
+      "seconds": 8.0
     },
     {
       "epoch": 5,
-      "train_loss": 1.6888,
-      "train_top1": 0.5849,
-      "val_top1": 0.6304,
-      "val_top5": 0.9063,
-      "seconds": 1.7
+      "train_loss": 1.0343,
+      "train_top1": 0.8935,
+      "val_top1": 0.9005,
+      "val_top5": 0.9838,
+      "seconds": 8.0
     },
     {
       "epoch": 6,
-      "train_loss": 1.4177,
-      "train_top1": 0.6866,
-      "val_top1": 0.7114,
-      "val_top5": 0.9519,
-      "seconds": 1.6
+      "train_loss": 0.9058,
+      "train_top1": 0.9325,
+      "val_top1": 0.9338,
+      "val_top5": 0.9914,
+      "seconds": 8.0
     },
     {
       "epoch": 7,
-      "train_loss": 1.1895,
-      "train_top1": 0.795,
-      "val_top1": 0.7848,
-      "val_top5": 0.9823,
-      "seconds": 1.6
+      "train_loss": 0.8154,
+      "train_top1": 0.9566,
+      "val_top1": 0.9469,
+      "val_top5": 0.9934,
+      "seconds": 7.8
     },
     {
       "epoch": 8,
-      "train_loss": 1.038,
-      "train_top1": 0.8496,
-      "val_top1": 0.8177,
-      "val_top5": 0.9848,
-      "seconds": 1.6
+      "train_loss": 0.7615,
+      "train_top1": 0.974,
+      "val_top1": 0.9646,
+      "val_top5": 0.996,
+      "seconds": 8.1
     },
     {
       "epoch": 9,
-      "train_loss": 0.9615,
-      "train_top1": 0.8784,
-      "val_top1": 0.8532,
-      "val_top5": 0.9899,
-      "seconds": 1.7
+      "train_loss": 0.7291,
+      "train_top1": 0.9815,
+      "val_top1": 0.9672,
+      "val_top5": 0.997,
+      "seconds": 8.1
     },
     {
       "epoch": 10,
-      "train_loss": 0.9217,
-      "train_top1": 0.9013,
-      "val_top1": 0.8506,
-      "val_top5": 0.9899,
-      "seconds": 1.6
+      "train_loss": 0.7108,
+      "train_top1": 0.9864,
+      "val_top1": 0.9666,
+      "val_top5": 0.9975,
+      "seconds": 7.8
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.701,
+      "train_top1": 0.9884,
+      "val_top1": 0.9687,
+      "val_top5": 0.9975,
+      "seconds": 7.8
     }
   ],
   "split": "by recording id, stratified by sign; same signer(s) on both sides"
