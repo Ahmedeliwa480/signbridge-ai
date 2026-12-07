@@ -29,6 +29,20 @@ Two things follow.
    signal is promising the 40 to 53 percent number to someone who cannot check it.
 
 
+## The shipped 502-sign model against the 145-sign core vocabulary
+
+Same measurement on the model that is actually in `models/` today (502 signs, trained on signers
+01 and 02, held out signer 03, 2,245 clips), so the two can be compared on the same footing:
+
+| Model | Raw top-1 | Answers at 80% precision | At 85% | At 90% |
+|---|---|---|---|---|
+| Shipped, 502 signs | 37.0% | 15.8% of clips | 10.5% | 5.3% |
+| Core vocabulary, 145 signs | 40.5 to 53.5% | 26.3 to 36.9% | 21.0 to 31.6% | 0 to 21.1% |
+
+Restricting the vocabulary roughly doubles how often the app can answer while keeping the same
+promise about being right. That is a product decision, not a model one: fewer signs, more of them
+answered correctly, and the missing signs become "not sure, repeat" rather than a wrong guess.
+
 ## Implemented
 
 The gate is in the serving code, not just in this document. `services/api/inference.py` returns

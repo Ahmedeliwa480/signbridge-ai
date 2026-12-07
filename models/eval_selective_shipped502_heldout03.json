@@ -1,0 +1,114 @@
+{
+  "test_dir": "/downloads/karsl/v2_test",
+  "model": "models/sign_gru.onnx (shipped v0.3.0)",
+  "n_clips": 2245,
+  "n_classes": 502,
+  "test_signers": [
+    "03"
+  ],
+  "raw_top1": 0.3697,
+  "coverage_for_precision": {
+    "70": 0.316,
+    "75": 0.211,
+    "80": 0.158,
+    "85": 0.105,
+    "90": 0.053
+  },
+  "curve": [
+    {
+      "coverage": 0.053,
+      "precision": 0.9661,
+      "threshold": 0.9196
+    },
+    {
+      "coverage": 0.105,
+      "precision": 0.8856,
+      "threshold": 0.8397
+    },
+    {
+      "coverage": 0.158,
+      "precision": 0.8362,
+      "threshold": 0.7542
+    },
+    {
+      "coverage": 0.211,
+      "precision": 0.7844,
+      "threshold": 0.6849
+    },
+    {
+      "coverage": 0.263,
+      "precision": 0.7293,
+      "threshold": 0.6222
+    },
+    {
+      "coverage": 0.316,
+      "precision": 0.7038,
+      "threshold": 0.5615
+    },
+    {
+      "coverage": 0.368,
+      "precision": 0.6663,
+      "threshold": 0.5077
+    },
+    {
+      "coverage": 0.421,
+      "precision": 0.6254,
+      "threshold": 0.4614
+    },
+    {
+      "coverage": 0.473,
+      "precision": 0.587,
+      "threshold": 0.4222
+    },
+    {
+      "coverage": 0.527,
+      "precision": 0.5575,
+      "threshold": 0.3843
+    },
+    {
+      "coverage": 0.579,
+      "precision": 0.5315,
+      "threshold": 0.3479
+    },
+    {
+      "coverage": 0.632,
+      "precision": 0.5028,
+      "threshold": 0.3172
+    },
+    {
+      "coverage": 0.684,
+      "precision": 0.4785,
+      "threshold": 0.283
+    },
+    {
+      "coverage": 0.737,
+      "precision": 0.4559,
+      "threshold": 0.2498
+    },
+    {
+      "coverage": 0.789,
+      "precision": 0.4357,
+      "threshold": 0.2192
+    },
+    {
+      "coverage": 0.842,
+      "precision": 0.4194,
+      "threshold": 0.1939
+    },
+    {
+      "coverage": 0.895,
+      "precision": 0.4012,
+      "threshold": 0.166
+    },
+    {
+      "coverage": 0.947,
+      "precision": 0.385,
+      "threshold": 0.1349
+    },
+    {
+      "coverage": 1.0,
+      "precision": 0.3697,
+      "threshold": 0.0681
+    }
+  ]
+}
