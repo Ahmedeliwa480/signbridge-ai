@@ -34,6 +34,19 @@ augmentation plus a two-model ensemble, was worth about 4 points; one more train
 worth about 20. Training-signer validation accuracy sits at 99 to 100 percent in every run, so
 the model is memorising the people it has, not failing to fit them.
 
+There is a second, honest way to meet an accuracy promise today: let the app say "not sure,
+repeat that". With the confidence gate shipped in serving, the model answers about 37 percent of
+core-vocabulary clips at roughly 80 percent precision, and about 16 percent of full-vocabulary
+clips at the same precision (`docs/SELECTIVE.md`). That is a promise a deaf user can rely on while
+signer coverage catches up, and it is the reason the interface must never show a sign without a
+confidence signal.
+
+Everything structural tried so far, in one place: handshape features (+7 points on the full
+vocabulary), vocabulary narrowing (+11), augmentation and ensembling (inside the noise), inference
+averaging (nothing), onboarding adaptation (+1), pseudo-labelling (-5), a no-training centroid
+classifier (-18), and a contrastive objective (top-1 tie, +2.6 top-5). One extra training signer
+is worth about 20.
+
 The recording page is therefore part of the plan, not an afterthought: a plain functional page,
 no design decisions, that records a new signer doing the core vocabulary in fixed conditions,
 checks the landmarks and the label as it goes, and exports the same clip format the pipeline
