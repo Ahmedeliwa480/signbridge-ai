@@ -1,0 +1,121 @@
+{
+  "test_dir": "/downloads/karsl/c_test_v2_s3",
+  "weights": [
+    "artifacts/exp_s3ens/base_hard_s1.pt",
+    "artifacts/exp_s3ens/base_hard_s2.pt",
+    "artifacts/exp_noise03/base_hard_s3.pt",
+    "artifacts/exp_noise03/base_hard_s4.pt",
+    "artifacts/exp_noise03/base_hard_s5.pt"
+  ],
+  "n_clips": 529,
+  "n_classes": 145,
+  "test_signers": [
+    "03"
+  ],
+  "raw_top1": 0.4045,
+  "coverage_for_precision": {
+    "70": 0.316,
+    "75": 0.263,
+    "80": 0.263,
+    "85": 0.21,
+    "90": 0.0,
+    "95": 0.0
+  },
+  "curve": [
+    {
+      "coverage": 0.053,
+      "precision": 0.6429,
+      "threshold": 1.0
+    },
+    {
+      "coverage": 0.106,
+      "precision": 0.8214,
+      "threshold": 1.0
+    },
+    {
+      "coverage": 0.159,
+      "precision": 0.881,
+      "threshold": 1.0
+    },
+    {
+      "coverage": 0.21,
+      "precision": 0.8559,
+      "threshold": 0.0
+    },
+    {
+      "coverage": 0.263,
+      "precision": 0.8201,
+      "threshold": 1.0
+    },
+    {
+      "coverage": 0.316,
+      "precision": 0.7425,
+      "threshold": 0.0
+    },
+    {
+      "coverage": 0.369,
+      "precision": 0.6615,
+      "threshold": 0.0
+    },
+    {
+      "coverage": 0.422,
+      "precision": 0.6054,
+      "threshold": 0.0
+    },
+    {
+      "coverage": 0.474,
+      "precision": 0.5737,
+      "threshold": 1.0
+    },
+    {
+      "coverage": 0.526,
+      "precision": 0.5504,
+      "threshold": 0.0
+    },
+    {
+      "coverage": 0.578,
+      "precision": 0.5359,
+      "threshold": 0.0
+    },
+    {
+      "coverage": 0.631,
+      "precision": 0.518,
+      "threshold": 1.0
+    },
+    {
+      "coverage": 0.684,
+      "precision": 0.5,
+      "threshold": 0.0
+    },
+    {
+      "coverage": 0.737,
+      "precision": 0.4846,
+      "threshold": 0.0
+    },
+    {
+      "coverage": 0.79,
+      "precision": 0.4641,
+      "threshold": 0.0
+    },
+    {
+      "coverage": 0.841,
+      "precision": 0.4494,
+      "threshold": 0.0
+    },
+    {
+      "coverage": 0.894,
+      "precision": 0.444,
+      "threshold": 0.0
+    },
+    {
+      "coverage": 0.947,
+      "precision": 0.4232,
+      "threshold": 0.0
+    },
+    {
+      "coverage": 1.0,
+      "precision": 0.4045,
+      "threshold": 0.0
+    }
+  ]
+}
