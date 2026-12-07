@@ -18,7 +18,7 @@ Arabic glosses. It is the first working model in the product, not the production
 Stratified by sign, held out by recording id: 2,361 clips train, 395 validation.
 No recording appears on both sides. **Same signer on both sides**, so this measures how well
 the model generalises to new recordings of a signer it has seen, not to a new signer.
-Signer-independent numbers need the signer 02 and 03 shards and are the next run.
+Signer-independent numbers are in: **28.9 percent top-1 and 50.4 percent top-5 on signer 03, who is never in training, over 316 of the 502 signs**. The same-signer figures above (96.9 / 99.8) are memorisation-prone and must not be quoted as the product claim. Full split and per-sign breakdown: docs/EVAL_SIGNER_INDEPENDENT.md.
 
 ## Results
 

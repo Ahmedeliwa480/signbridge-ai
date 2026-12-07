@@ -137,6 +137,7 @@ def main():
     ap.add_argument("--frames", type=int, default=8)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--per-sign", type=int, default=0, help="keep at most N clips per sign id")
     args = ap.parse_args()
 
     os.makedirs(args.out, exist_ok=True)
@@ -147,6 +148,17 @@ def main():
         if os.path.exists(out_path):
             continue
         jobs.append((clip_dir, meta, args.models, args.frames, out_path))
+    if args.per_sign:
+        seen: dict[int, int] = {}
+        kept = []
+        for job in jobs:
+            with open(job[1], "r", encoding="utf-8") as fh:
+                sid = int(json.load(fh).get("sign_id", -1))
+            if seen.get(sid, 0) >= args.per_sign:
+                continue
+            seen[sid] = seen.get(sid, 0) + 1
+            kept.append(job)
+        jobs = kept
     if args.limit:
         jobs = jobs[: args.limit]
     print(f"{len(jobs)} clips to process", flush=True)
