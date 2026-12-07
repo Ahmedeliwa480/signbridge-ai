@@ -23,7 +23,7 @@ percent as the stretch. Every number below is the held-out figure, measured, not
 | A check | same model, held out signer 02 instead, trained 01+03 | 33.1% | 60.4% | done, confirms the number is not one person |
 | B (core set) | closed set of 145 curated high-utility signs | 47.7% | 73.3% | done, 32 points under target |
 | C | accuracy vs vocabulary size at 45, 86, 145 signs | 51.0% at 85, 47.7% at 145 | | done |
-| C2 | 40 epochs with time-warp, rotation, scale and jitter augmentation, two-model ensemble | 51.7% | 78.2% | done, +4 over stage B |
+| C2 | 40 epochs with time-warp, rotation, scale and jitter augmentation, two-model ensemble | 51.7% | 78.2% | done on signer 02, but +4 is inside the run-to-run noise and the ensemble did not replicate on signer 03 |
 | D | more signers through the recording page, then full 502 | not started | | blocked on signer coverage |
 
 Stage D is the one that closes the gap, and it is now measured rather than assumed. Same

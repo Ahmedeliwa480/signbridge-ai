@@ -68,8 +68,9 @@ comparison.
 
 The headline above is the full 502-sign vocabulary. Narrowing to the 145-sign core vocabulary
 lifts the held-out signer to 47.7 percent top-1 and 73.3 percent top-5, and longer training with
-time-warp, rotation, scale and jitter augmentation plus a two-model ensemble takes it to 51.7
-percent and 78.2 percent. All of that is measured on one signer at a time, with the held-out
+time-warp, rotation, scale and jitter augmentation takes it to about 50 percent, with a two-model
+ensemble reaching 51.7 percent on one held-out signer and losing 2.5 points on the other, which is
+inside the noise on test sets this size. All of that is measured on one signer at a time, with the held-out
 signer never used to choose an epoch.
 
 The number is capped by training signer count, and the cap is measured: with one training signer
