@@ -51,14 +51,26 @@ Signs 1-5 score 0% top-1 on signer 03. Checked so far:
 - Not a label mismatch. Recording ids increment correctly with sign id, and every sign has its 10 clips.
 - Not a landmark or detection failure. Motion magnitude and source frame counts are normal.
 - It is systematic, not noise. All ten clips of signs 1, 2 and 3 predict the same wrong class (428);
-  sign 4 predicts 22 in 8 of 10 clips. A single confident wrong answer repeated across clips means
-  the test clips cluster with some other training class, not that they are unrecognisable.
+  sign 4 predicts 22 in 8 of 10 clips. Sign 1 still reaches the top-5 in all ten clips, so the
+  model has the right answer nearby and ranks one wrong sign above it.
 
-Leading explanation, not yet confirmed by experiment: signs 1-65 are the only classes that also
-have the extra signer-01 clips (2,756 clips, about 42 per sign, from the earlier 65-sign model).
-Those outnumber the shard clips roughly two to one and pull the decision boundary for exactly
-those classes towards one signer's style. The fix to test is retraining without that set, and
-re-running this evaluation.
+First hypothesis, tested and refuted. Signs 1-65 were the only classes carrying the extra
+signer-01 clips (2,756 clips, about 42 per sign, from the earlier 65-sign model), so those
+classes were suspected of being pulled towards one signer's style. I retrained without that set
+(10,801 clips, signers 01 and 02 only, 11 epochs) and re-ran this evaluation:
+
+| Training set | Signer-independent top-1 | Top-5 | Signs 1-5 | Signs 6-65 | Signs 317-502 | Signs with zero hits |
+|---|---|---|---|---|---|---|
+| With the extra signer-01 clips (13,557) | 28.9% | 50.4% | 0.0% | 7.3% | 46.9% | 170 |
+| Without them (10,801) | 28.7% | 47.8% | 0.0% | 5.1% | 46.3% | 161 |
+
+Dropping the extra clips changed nothing on signs 1-65, so that explanation is wrong and the
+model card no longer claims it. What is left is a real question, not a settled one: either
+signer 03 performs the low-numbered signs in a way the model has never seen, or those clips are
+labelled differently from how signers 01 and 02 were labelled. Settling it needs a human to
+watch a few signer-03 clips of signs 1-5 next to the same signs from signer 01, which is a
+five-minute check for someone who knows the language and cannot be done from landmarks alone.
+Until then, no per-sign claim for signs 1-65 should be quoted.
 
 ## How to reproduce
 

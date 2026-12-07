@@ -64,10 +64,11 @@ that continuous recognition needs.
    it is a model problem.
 2. 316 of 502 signs are measured signer-independently, because the signer-03 shards do not
    cover the rest.
-3. Signs 1-65 score near zero on a new signer. The leading, unconfirmed explanation is that
-   those classes also carry about 42 extra signer-01 clips each from the earlier 65-sign model,
-   which pulls their decision boundary towards one person. Retraining without that set is the
-   test.
+3. Signs 1-65 score near zero on a new signer. The first explanation, that the extra signer-01
+   clips for those classes pulled their decision boundary towards one person, was tested by
+   retraining without them and is wrong: the score did not move (28.7 percent overall, signs 1-5
+   still 0). The cause is not known. It needs a human to compare a few signer-03 clips of signs
+   1-5 against the same signs from signer 01. See `docs/EVAL_SIGNER_INDEPENDENT.md`.
 4. Isolated signs only. There is no segmentation and no sentence output.
 5. Saudi Arabic Sign Language, not Egyptian. Egyptian signs differ; the pipeline transfers,
    the vocabulary does not.
