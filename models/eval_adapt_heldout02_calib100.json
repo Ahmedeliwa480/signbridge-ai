@@ -1,0 +1,41 @@
+{
+  "weights": "artifacts/exp_core145/base_hard_s1.pt",
+  "test_dir": "/downloads/karsl/c_test_v2",
+  "calib": 100,
+  "results": [
+    {
+      "seed": 1,
+      "calib": 100,
+      "tent_steps": 20,
+      "tent_lr": 0.001,
+      "eval_clips": 735,
+      "baseline_top1": 0.498,
+      "baseline_top5": 0.7741,
+      "tent_top1": 0.5129,
+      "tent_top5": 0.7864,
+      "pseudolabel_top1": 0.4544,
+      "pseudolabel_top5": 0.7252
+    },
+    {
+      "seed": 2,
+      "calib": 100,
+      "tent_steps": 20,
+      "tent_lr": 0.001,
+      "eval_clips": 735,
+      "baseline_top1": 0.5102,
+      "baseline_top5": 0.7769,
+      "tent_top1": 0.5197,
+      "tent_top5": 0.7823,
+      "pseudolabel_top1": 0.4395,
+      "pseudolabel_top5": 0.7184
+    }
+  ],
+  "mean": {
+    "baseline_top1": 0.5041,
+    "baseline_top5": 0.7755,
+    "tent_top1": 0.5163,
+    "tent_top5": 0.7843,
+    "pseudolabel_top1": 0.447,
+    "pseudolabel_top5": 0.7218
+  }
+}
