@@ -1,0 +1,95 @@
+{
+  "pose_dir": "/downloads/karsl/pose_s0",
+  "signers": [
+    "01"
+  ],
+  "n_classes": 65,
+  "n_clips": 2756,
+  "n_train": 2361,
+  "n_val": 395,
+  "best_val_top1": 0.8532,
+  "best_val_top5": 0.9899,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 3.8901,
+      "train_top1": 0.0665,
+      "val_top1": 0.1089,
+      "val_top5": 0.3241,
+      "seconds": 1.6
+    },
+    {
+      "epoch": 2,
+      "train_loss": 3.1548,
+      "train_top1": 0.1745,
+      "val_top1": 0.2759,
+      "val_top5": 0.6734,
+      "seconds": 1.5
+    },
+    {
+      "epoch": 3,
+      "train_loss": 2.5189,
+      "train_top1": 0.3359,
+      "val_top1": 0.3823,
+      "val_top5": 0.7797,
+      "seconds": 1.6
+    },
+    {
+      "epoch": 4,
+      "train_loss": 2.0643,
+      "train_top1": 0.449,
+      "val_top1": 0.5316,
+      "val_top5": 0.8456,
+      "seconds": 1.6
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.6888,
+      "train_top1": 0.5849,
+      "val_top1": 0.6304,
+      "val_top5": 0.9063,
+      "seconds": 1.7
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.4177,
+      "train_top1": 0.6866,
+      "val_top1": 0.7114,
+      "val_top5": 0.9519,
+      "seconds": 1.6
+    },
+    {
+      "epoch": 7,
+      "train_loss": 1.1895,
+      "train_top1": 0.795,
+      "val_top1": 0.7848,
+      "val_top5": 0.9823,
+      "seconds": 1.6
+    },
+    {
+      "epoch": 8,
+      "train_loss": 1.038,
+      "train_top1": 0.8496,
+      "val_top1": 0.8177,
+      "val_top5": 0.9848,
+      "seconds": 1.6
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.9615,
+      "train_top1": 0.8784,
+      "val_top1": 0.8532,
+      "val_top5": 0.9899,
+      "seconds": 1.7
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.9217,
+      "train_top1": 0.9013,
+      "val_top1": 0.8506,
+      "val_top5": 0.9899,
+      "seconds": 1.6
+    }
+  ],
+  "split": "by recording id, stratified by sign; same signer(s) on both sides"
+}

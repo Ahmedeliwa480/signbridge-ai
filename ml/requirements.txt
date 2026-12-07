@@ -1,0 +1,6 @@
+numpy>=1.26
+opencv-python-headless>=4.10
+mediapipe>=0.10
+torch>=2.3
+onnx>=1.16
+onnxscript>=0.1

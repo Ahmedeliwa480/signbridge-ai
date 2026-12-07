@@ -1,0 +1,85 @@
+# SignBridge AI
+
+Bidirectional Arabic sign language platform. Egyptian Sign Language first.
+
+Sign to text and voice. Text and speech to sign. A live two-way conversation mode. A Sign
+Academy that teaches the language rather than just translating it.
+
+This repository holds the research, the data audit, the model pipeline and the inference
+service. Status: the first vertical slice is working end to end on free infrastructure, on
+the standard Arabic benchmark. Product UI, app and avatar come after the model and backend,
+and their design choices are not made yet.
+
+## What works today
+
+| Layer | State |
+|---|---|
+| Research and dataset/licence audit | Done, sourced, in `docs/RESEARCH.md` and `docs/DATA_AUDIT.md` |
+| Landmark pipeline | Done: MediaPipe pose plus both hands, 258 features per frame, shoulder-normalised |
+| Isolated sign model | Trained: 65 KArSL-502 signs, signer 01, 85.3 percent top-1 / 99.0 percent top-5 on held-out recordings |
+| ONNX export | Done, 12 KB, runs on CPU in milliseconds |
+| Inference API | Done: `/health`, `/v1/labels`, `/v1/recognize/landmarks`, `/v1/recognize/video` |
+| Continuous sentences | Not started. This is the hard research problem; see the roadmap |
+| Mobile app, avatar, design | Not started, deliberately. Options go to the product owner first |
+
+## Why it is built in this order
+
+The literature (summarised in `docs/RESEARCH.md`) says isolated sign recognition is a solved
+engineering problem, continuous signing sits at 20 to 36 percent word error rate, and
+Egyptian has nine words of published recognition work and no corpus. The scarce asset is not
+code, it is Egyptian data and the workflow that produces it. So the repository starts with the
+data pipeline and the model, and treats the app as a client of a stable API.
+
+## Repository map
+
+```
+docs/            research, data audit, licences, architecture, roadmap, model card, collection protocol
+ml/              landmark extraction, training, evaluation, ONNX export
+services/api/    FastAPI inference service
+models/          exported ONNX model, label list, model metadata
+data/labels/     label lists used by training and serving
+```
+
+## Run it
+
+Extract landmarks from a frame shard:
+
+```bash
+python ml/extract_landmarks.py --root /path/to/shard --out /path/to/pose --frames 8 --workers 2
+```
+
+Train and export:
+
+```bash
+python ml/train.py --pose-dir /path/to/pose --out-dir artifacts --epochs 18
+```
+
+Serve:
+
+```bash
+cd services/api && pip install -r requirements.txt
+uvicorn app:app --port 8000
+curl -s localhost:8000/health
+```
+
+Recognise a landmark sequence:
+
+```bash
+curl -s -X POST localhost:8000/v1/recognize/landmarks \
+  -H 'Content-Type: application/json' \
+  -d '{"frames": [[0.0, 0.0, ...]], "top_k": 5}'
+```
+
+## Data and licences
+
+Every dataset used or considered, with licence and whether commercial use is allowed, is in
+`docs/DATA_AUDIT.md`. The short version: the model here is trained on KArSL-502, which is
+free for research and needs written permission for commercial use. Nothing in this repository
+redistributes dataset video or frames.
+
+## Credits
+
+KArSL-502 (Sidig, Luqman, Mahmoud, Mohandes, TALLIP 2021) for the data. The 502-entry
+Arabic/English label list is taken from the MIT-licensed
+[Word-level-Arabic-Sign-language](https://github.com/yousefelkilany/Word-level-Arabic-Sign-language)
+project rather than re-typed.

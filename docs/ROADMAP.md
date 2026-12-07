@@ -1,0 +1,64 @@
+# Roadmap
+
+Ordered by the product owner's instruction: data and model first, then backend and AI core,
+then design and frontend, then the avatar. Design options are presented before anything
+visual is built.
+
+## Phase 0, done (week of 7 December 2026)
+
+- Research and dataset/licence audit, sourced.
+- Landmark pipeline, training pipeline, ONNX export.
+- First model: 65 KArSL signs, 85.3 percent top-1 on held-out recordings of one signer.
+- Inference API with four routes, tested.
+
+## Phase 1, weeks 1 to 3: model that deserves the name
+
+- Extract the remaining sign shards and cover all 502 KArSL signs, signers 01 and 02.
+- Signer-independent evaluation on signer 03. Target: above 70 percent top-1, which is the
+  published range for this kind of pose model on KArSL.
+- Add face landmarks and a confidence gate that says "not sure" instead of guessing. A wrong
+  confident answer is worse than no answer for a deaf user.
+- Replace the GRU with a pose transformer, keep the ONNX contract.
+- Publish the model card with real signer-independent numbers.
+
+## Phase 2, weeks 3 to 6: AI core and backend
+
+- Speech to text with Whisper, Arabic, dialect-aware prompting.
+- Text to speech with Egyptian voices, queued and interruptible.
+- Session service: WebSocket stream of landmarks in, partial hypotheses out, so the app can
+  show words as they are signed.
+- Sentence assembly: isolated signs become a gloss stream, gloss stream becomes Arabic
+  through the translation layer.
+- Rate limits, auth, and a free-tier deployment that survives real use.
+
+## Phase 3, weeks 6 to 10: design, app, avatar, with options first
+
+- Present three app design directions and three avatar candidates with links before building
+  any of them. The owner picks.
+- Flutter app: camera, transcript, conversation mode, offline model.
+- Avatar service: SiGML generation from gloss sequences, JASigning or a WebGL character,
+  labelled as sign-by-sign rendering.
+- Sign Academy: lesson structure, practice mode, progress. This is the part competitors do
+  not have.
+
+## Phase 4, weeks 10 to 16: Egyptian data programme
+
+The only phase that creates a moat.
+
+- Recording tool: guided capture, lighting and framing checks, automatic quality rejection.
+- Gloss annotation tool: two annotators, disagreement flagging, glossary that grows.
+- Recruit deaf signers as paid contributors, with consent and a licence that permits
+  commercial use. This is the part that cannot be copied from a paper.
+- Target: 300 Egyptian signs, 3 or more signers, 30 repetitions each, then retrain.
+
+## Phase 5, continuous Egyptian signing
+
+- Sentence-level data collection, gloss alignment, gloss-free decoder.
+- Accept and state the ceiling: 20 to 36 percent word error rate is where the field is.
+
+## What we will not promise
+
+- Free conversation in Egyptian Sign Language within months.
+- An avatar that produces grammatical Egyptian Sign Language rather than gloss-by-gloss
+  rendering.
+- Commercial use of KArSL, Isharah or ArabSign trained weights without written permission.
