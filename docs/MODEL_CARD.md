@@ -64,6 +64,24 @@ metadata). The API still accepts the 258-landmark contract and builds the handsh
 so nothing that already spoke v1 had to change. The v1 model is kept under `models/v1/` for
 comparison.
 
+## Where the held-out number actually goes
+
+The headline above is the full 502-sign vocabulary. Narrowing to the 145-sign core vocabulary
+lifts the held-out signer to 47.7 percent top-1 and 73.3 percent top-5, and longer training with
+time-warp, rotation, scale and jitter augmentation plus a two-model ensemble takes it to 51.7
+percent and 78.2 percent. All of that is measured on one signer at a time, with the held-out
+signer never used to choose an epoch.
+
+The number is capped by training signer count, and the cap is measured: with one training signer
+the held-out person scores 17 to 28 percent, with two they score 39 to 50 percent, on the same 145
+signs and the same model. Every modelling change tested together was worth about 4 points; one
+extra training signer was worth about 20. Training-signer validation accuracy is 99 to 100 percent
+in all of these runs, so the failure is memorisation of the people in the training set, not
+underfitting. Numbers, splits and reproduction commands: `docs/SIGNER_SCALING.md`.
+
+Consequence for anyone reading this card: 80 to 85 percent is not reachable with two training
+signers, and no published number here should be read as if it were.
+
 ## Architecture
 
 LayerNorm over the 258 input features, two-layer bidirectional GRU (hidden 128), additive
