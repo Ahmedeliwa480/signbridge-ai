@@ -14,7 +14,7 @@ from inference import FEAT_DIM
 
 POSE_DIM = 33 * 4
 HAND_DIM = 21 * 3
-MODEL_DIR = os.environ.get("SIGNBRIDGE_MP_MODELS", "/downloads/models")
+MODEL_DIR = os.environ.get("SIGNBRIDGE_MP_MODELS", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "models"))
 
 _LM = {}
 

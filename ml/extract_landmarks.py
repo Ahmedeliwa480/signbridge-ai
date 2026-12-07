@@ -133,7 +133,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True, help="directory holding <signer>/<split>/<sign_id>/<recording>/")
     ap.add_argument("--out", required=True, help="output directory for per-clip .npz files")
-    ap.add_argument("--models", default="/downloads/models")
+    ap.add_argument("--models", default=os.environ.get("SIGNBRIDGE_MP_MODELS", "models"))
     ap.add_argument("--frames", type=int, default=8)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--limit", type=int, default=0)

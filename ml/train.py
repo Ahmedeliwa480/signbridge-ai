@@ -81,8 +81,8 @@ def load_items(pose_dir):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--pose-dir", default="/downloads/karsl/pose_s0")
-    ap.add_argument("--out-dir", default="/downloads/signbridge/artifacts")
+    ap.add_argument("--pose-dir", required=True, help="directory of .npz clips from extract_landmarks.py")
+    ap.add_argument("--out-dir", default="artifacts")
     ap.add_argument("--epochs", type=int, default=18)
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--lr", type=float, default=3e-3)

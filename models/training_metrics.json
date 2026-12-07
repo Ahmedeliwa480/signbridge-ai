@@ -1,5 +1,5 @@
 {
-  "pose_dir": "/downloads/karsl/pose_s0",
+  "pose_dir": "<local extraction directory>",
   "signers": [
     "01"
   ],
