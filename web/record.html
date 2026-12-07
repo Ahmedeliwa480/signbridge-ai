@@ -25,7 +25,7 @@ sign inside the frame.</p>
 
 <div class="row">
   <label>Signer id <input id="signer" value="04" size="6"></label>
-  <label>Sign <select id="sign"></select></label>
+  <label>Sign <select id="sign" style="min-width:320px;max-width:100%"></select></label>
   <button id="start">Start camera</button>
 </div>
 
@@ -62,6 +62,7 @@ let pose, hands, stream, running = false, lastVideoTime = -1;
 let current = null;            // {frames: [], startedAt}
 const clips = [];              // finished clips
 let labels = [];
+let english = [];
 
 // Same normalisation as ml/extract_landmarks.py: shoulder midpoint and width.
 function frameFeatures(poseLm, handLms) {
@@ -195,25 +196,28 @@ async function boot() {
     const core = await (await fetch(CORE_URL)).json();
     const lab = await (await fetch(LABELS_URL)).json();
     labels = lab.AR_WORDS;
+    english = lab.EN_WORDS;
     const sel = $("sign");
     core.sign_ids.forEach((id) => {
       const o = document.createElement("option");
-      o.value = id; o.textContent = `${id} ${labels[id - 1] ?? ""}`;
+      o.value = id; o.textContent = `${id} · ${labels[id - 1] ?? ""}${english && english[id - 1] ? " (" + english[id - 1] + ")" : ""}`;
       sel.appendChild(o);
     });
   } catch (e) {
-    log("could not load the vocabulary files: " + e.message);
+    log("could not load the vocabulary files (" + e.message + "). If this page was opened as a file, serve the folder instead: python3 -m http.server 8000, then open http://localhost:8000/web/record.html");
+    $("start").disabled = true;
   }
   await init();
 }
 
 $("start").onclick = async () => {
   try {
+    $("status").textContent = "starting camera...";
     stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } });
     const v = $("video");
     v.srcObject = stream; await v.play();
     running = true; $("record").disabled = false; loop();
-  } catch (e) { log("camera failed: " + e.message); }
+  } catch (e) { log("camera failed: " + e.message); $("status").textContent = "camera blocked: " + e.message; }
 };
 
 $("record").onclick = () => {
