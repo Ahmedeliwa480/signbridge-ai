@@ -1,39 +1,54 @@
-# Model card: SignBridge isolated sign classifier v0.1
+# Model card: SignBridge isolated sign classifier v0.2
 
 ## What it is
 
 A GRU sequence classifier that reads 8 frames of pose and hand landmarks and returns ranked
-Arabic glosses. It is the first working model in the product, not the production model.
+Arabic glosses from a 502-sign vocabulary. It is the recognition core of the product, not the
+production model: it handles isolated signs, not sentences.
 
 ## Training data
 
 - KArSL-502, RGB frame mirror `sondosafify/KArSL-502` on Hugging Face.
-- Signer 01 only, signs 0001 to 0065 (65 classes), 2,756 clips extracted from one frame shard.
+- All 502 signs. Signers 01 and 02 only, 13,557 clips across 18 extracted shards.
+- Every sign has at least 20 training clips; median 20, maximum 94.
 - 8 frames sampled evenly per clip, MediaPipe pose (33 landmarks) plus both hands
   (21 landmarks each), 258 features per frame, normalised by the shoulder midpoint and
   shoulder width so camera distance and signer position do not matter.
 
 ## Split
 
-Stratified by sign, held out by recording id: 2,361 clips train, 395 validation.
-No recording appears on both sides. **Same signer on both sides**, so this measures how well
-the model generalises to new recordings of a signer it has seen, not to a new signer.
-Signer-independent numbers are in: **28.9 percent top-1 and 50.4 percent top-5 on signer 03, who is never in training, over 316 of the 502 signs**. The same-signer figures above (96.9 / 99.8) are memorisation-prone and must not be quoted as the product claim. Full split and per-sign breakdown: docs/EVAL_SIGNER_INDEPENDENT.md.
+Two different splits, and they answer different questions.
+
+| Split | Clips | What it measures |
+|---|---|---|
+| Internal validation, signers 01 and 02 on both sides, held out by recording id | 11,578 train / 1,979 validation | Can the model tell signs apart for people it has already seen? |
+| Signer-independent test, signer 03 never seen in training | 2,245 clips, 316 of the 502 signs | Can it recognise a person it has never seen? |
+
+Signer 03's shards do not cover the whole vocabulary, so the signer-independent number is on
+316 signs, not 502. That is stated everywhere the number appears.
 
 ## Results
 
 | Metric | Value |
 |---|---|
-| Validation top-1 | **85.3 percent** |
-| Validation top-5 | **99.0 percent** |
-| Train top-1 at best epoch | 90.1 percent |
-| Parameters | about 1.1 M |
-| Training time | 1.6 s per epoch, CPU, 2 cores |
-| ONNX size | 12 KB |
+| **Signer-independent top-1 (signer 03, 316 signs)** | **28.9 percent** |
+| **Signer-independent top-5 (signer 03, 316 signs)** | **50.4 percent** |
+| Same-signer validation top-1 | 96.9 percent |
+| Same-signer validation top-5 | 99.8 percent |
+| Epochs | 11 |
+| Training time | about 8 s per epoch, CPU, 2 cores |
+| Parameters | about 1.2 M |
+| ONNX size | 12 KB graph plus a 2.9 MB external weights file |
 
-These numbers are in the same range as published KArSL-502 results for pose-based models
-(high 80s to low 90s), which is the expected sanity check for a pipeline that has been wired
-up correctly. They are not a product claim: 65 classes, one signer.
+The 96.9 percent figure is the memorisation-prone one: the same two people appear on both
+sides of that split, so it mostly shows the model learned how those two people sign. It is not
+the product claim and must not be quoted as one. The product claim is the held-out signer
+number.
+
+Accuracy is not uniform across the vocabulary. On signer 03, top-1 is 0 percent for signs 1-5,
+7.3 percent for signs 6-65, 12.4 percent for signs 227-316 and 46.9 percent for signs 317-502.
+170 of the 316 tested signs score zero. The signs 1-65 problem and what has been checked so far
+are written up in `docs/EVAL_SIGNER_INDEPENDENT.md`.
 
 ## Architecture
 
@@ -44,13 +59,19 @@ that continuous recognition needs.
 
 ## Known limits
 
-1. 65 of 502 signs. The frame shards are sliced by sign, so covering all 502 needs roughly
-   eight shards per signer.
-2. One signer, and male. Published KArSL signers are all male, ages 30 to 40.
-3. Isolated signs only. There is no segmentation and no sentence output.
-4. Saudi Arabic Sign Language, not Egyptian. Egyptian signs differ; the pipeline transfers,
+1. Two training signers, both male. With two signers the model learns a lot of personal style,
+   which is what the 68-point gap between the two splits shows. This is a data problem before
+   it is a model problem.
+2. 316 of 502 signs are measured signer-independently, because the signer-03 shards do not
+   cover the rest.
+3. Signs 1-65 score near zero on a new signer. The leading, unconfirmed explanation is that
+   those classes also carry about 42 extra signer-01 clips each from the earlier 65-sign model,
+   which pulls their decision boundary towards one person. Retraining without that set is the
+   test.
+4. Isolated signs only. There is no segmentation and no sentence output.
+5. Saudi Arabic Sign Language, not Egyptian. Egyptian signs differ; the pipeline transfers,
    the vocabulary does not.
-5. No facial features yet, which matters for grammar (questions, negation) even in isolated
+6. No facial features yet, which matters for grammar (questions, negation) even in isolated
    signs.
 
 ## Ethical and licence notes

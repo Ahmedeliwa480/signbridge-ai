@@ -17,7 +17,7 @@ and their design choices are not made yet.
 | Research and dataset/licence audit | Done, sourced, in `docs/RESEARCH.md` and `docs/DATA_AUDIT.md` |
 | Landmark pipeline | Done: MediaPipe pose plus both hands, 258 features per frame, shoulder-normalised |
 | Isolated sign model | 502 KArSL-502 signs, trained on signers 01+02: **28.9 percent top-1 / 50.4 percent top-5 on 316 signs from a signer never seen in training** (signer 03). Same-signer validation reads 96.9 percent, but that is memorisation-prone and is not the claim. See docs/EVAL_SIGNER_INDEPENDENT.md |
-| ONNX export | Done, 12 KB, runs on CPU in milliseconds |
+| ONNX export | Done: 12 KB graph plus a 2.9 MB external weights file, runs on CPU in milliseconds |
 | Inference API | Done: `/health`, `/v1/labels`, `/v1/recognize/landmarks`, `/v1/recognize/video` |
 | Continuous sentences | Not started. This is the hard research problem; see the roadmap |
 | Mobile app, avatar, design | Not started, deliberately. Options go to the product owner first |

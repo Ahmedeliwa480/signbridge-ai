@@ -42,8 +42,8 @@ by shoulder midpoint and shoulder width. 258 numbers per frame. Identical code p
 training and serving (`ml/extract_landmarks.py` and `services/api/video.py` implement the same
 transform and are kept in sync by a shared contract test).
 
-**Recognition.** v0.1 is a two-layer bidirectional GRU with attention pooling, 65 classes,
-85.3 percent validation top-1. The production target is a pose transformer with a
+**Recognition.** v0.2 is a two-layer bidirectional GRU with attention pooling, 502 classes,
+28.9 percent top-1 and 50.4 percent top-5 on a signer never seen in training (316 signs). The production target is a pose transformer with a
 conformer-style encoder, and for continuous signing the gloss-free pose-to-text decoder
 described in `RESEARCH.md` (AutoSign shape, Arabic decoder).
 

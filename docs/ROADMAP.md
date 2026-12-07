@@ -8,14 +8,15 @@ visual is built.
 
 - Research and dataset/licence audit, sourced.
 - Landmark pipeline, training pipeline, ONNX export.
-- First model: 65 KArSL signs, 85.3 percent top-1 on held-out recordings of one signer.
+- First model: 65 KArSL signs, 85.3 percent top-1 on held-out recordings of one signer. Superseded by the 502-sign model.
 - Inference API with four routes, tested.
 
 ## Phase 1, weeks 1 to 3: model that deserves the name
 
-- Extract the remaining sign shards and cover all 502 KArSL signs, signers 01 and 02.
-- Signer-independent evaluation on signer 03. Target: above 70 percent top-1, which is the
-  published range for this kind of pose model on KArSL.
+- Done: all 502 KArSL signs extracted, 13,557 clips, signers 01 and 02.
+- Signer-independent evaluation on signer 03, done: **28.9 percent top-1, 50.4 percent top-5**
+  on 316 signs. The target was above 70 percent; it is not met, and closing that gap is the
+  next milestone. See `docs/EVAL_SIGNER_INDEPENDENT.md`.
 - Add face landmarks and a confidence gate that says "not sure" instead of guessing. A wrong
   confident answer is worse than no answer for a deaf user.
 - Replace the GRU with a pose transformer, keep the ONNX contract.
