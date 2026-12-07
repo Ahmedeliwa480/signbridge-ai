@@ -1,0 +1,72 @@
+# What actually moves signer-independent accuracy
+
+The number that matters is top-1 on a signer the model has never seen. On the 145-sign core
+vocabulary it sits at 47 to 50 percent, and the target is 80 to 85. This file measures which
+change moves that number, so the plan is built on evidence rather than hope.
+
+All runs here use the same 306-feature contract (`docs/FEATURES.md`), the same 2-layer
+bidirectional GRU with attention pooling, the same 8-frame clips, cosine learning rate, label
+smoothing, and the same held-out vocabulary. The only thing that changes is what the model is
+allowed to learn from. Model selection uses a validation split carved out of the *training*
+signers; the held-out signer is scored once per run and never used to pick an epoch.
+
+Reproduce with `ml/experiment_aug.py`; the JSON for every row is in `artifacts/exp_*`.
+
+## Result 1: training signers dominate everything else
+
+Core vocabulary, 145 signs, held out one signer at a time. "Signers" is how many people the model
+trained on.
+
+| Held-out signer | Training signers | Train clips | Test clips | Top-1 | Top-5 |
+|---|---|---|---|---|---|
+| 02 | 01 | 1,741 | 835 | 28.3% | 47.2% |
+| 02 | 03 | 499 | 835 | 23.8% | 44.1% |
+| 02 | 01 + 03 | 2,342 | 835 | 50.3% | 77.1% |
+| 03 | 01 | 1,741 | 529 | 17.2% | 46.7% |
+| 03 | 02 | 1,283 | 529 | 20.2% | 43.9% |
+| 03 | 01 + 02 | 3,155 | 529 | 39.5% | 67.9% |
+
+Averaged over the two held-out signers: one training signer gives about 22 percent, two give
+about 45 percent. Going from one signer to two roughly doubles top-1, and the second signer is
+worth far more than every modelling change measured below put together.
+
+## Result 2: augmentation and ensembling help, but by single digits
+
+Same held-out signer (02), same 145 signs, two training signers:
+
+| Change | Top-1 | Top-5 |
+|---|---|---|
+| Baseline, 9 epochs, no augmentation (v0.3.0 shipped) | 47.7% | 73.3% |
+| 40 epochs, time warp + dropout + rotation + scale + jitter | 50.3% | 77.1% |
+| Same, twice the augmentation strength | 50.4% | 77.6% |
+| Two seeds of the stronger augmentation, softmax averaged | 51.7% | 78.2% |
+
+So: longer training with augmentation is worth about +2.6 points, doubling the augmentation
+strength is worth nothing measurable, and a two-model ensemble is worth another +1.4. Everything
+in this table together is worth about 4 points. One extra training signer is worth about 20.
+
+Training-signer validation accuracy in every one of these runs is 99 to 100 percent. The model is
+not underfitting the people it has seen; it is memorising them. That is the whole problem.
+
+## What this means for the 80 to 85 percent target
+
+Each additional training signer has been worth roughly +15 to +22 points so far, and the curve has
+to flatten: the gains cannot keep doubling. A cautious reading, and this is a projection, not a
+measurement, is that the target needs something like 5 to 8 recorded signers rather than 2 or 3,
+and that no model change closes the gap on its own.
+
+The honest statement for the roadmap: 80 to 85 percent is a signer-coverage target. It is reached
+by recording people, not by tuning the network, and it can only be claimed after those people's
+clips exist and a held-out signer is scored on them.
+
+Concretely, the next measurements to run, in order:
+
+1. Record signers 04 and 05 on the core vocabulary with `web/record.html` (the tool is built and
+   documented in `docs/RECORDING.md`), five or more repetitions per sign.
+2. Train on 01, 02, 03 plus 04, hold out 05, and score. That is the first run that can move the
+   headline number past 60 percent, and it is the run the projection above is tested against.
+3. Repeat the signer-count curve as signers arrive, and publish the curve rather than a single
+   number.
+
+Until then the published held-out figure stays at 50.3 percent for the core vocabulary and 33.1
+percent for the full 502-sign vocabulary, both labelled with their signer and split.

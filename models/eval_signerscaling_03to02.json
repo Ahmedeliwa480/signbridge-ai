@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "train_dir": "/downloads/karsl/c_train_v2",
+    "test_dir": "/downloads/karsl/c_test_v2",
+    "feat_dim": 306,
+    "n_train_clips": 655,
+    "n_train_fit": 499,
+    "n_train_val": 156,
+    "n_test_clips": 835,
+    "n_test_scored": 835,
+    "n_classes": 145,
+    "train_signers": [
+      "03"
+    ],
+    "test_signers": [
+      "02"
+    ],
+    "test_classes_unseen_in_train": 0,
+    "epochs": 30,
+    "seeds": "1"
+  },
+  "results": [
+    {
+      "config": "base_aug",
+      "seed": 1,
+      "chosen_epoch": 27,
+      "val_top1_train_signers": 0.9615,
+      "test_top1": 0.2383,
+      "test_top5": 0.4407,
+      "seconds": 7.3
+    }
+  ]
+}
