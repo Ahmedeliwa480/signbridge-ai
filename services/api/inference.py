@@ -83,7 +83,26 @@ class SignRecognizer:
         en = self.en[sign_id - 1] if 0 <= sign_id - 1 < len(self.en) else None
         return {"sign_id": sign_id, "arabic": ar, "english": en}
 
-    def recognize(self, frames: Iterable[Iterable[float]], top_k: int = 5) -> dict:
+    def abstain_threshold(self, override: float | None = None) -> float:
+        """Confidence below which the app should ask for a repeat instead of showing a sign.
+
+        Default comes from the measured risk-coverage curve on held-out signers
+        (docs/SELECTIVE.md): at 0.5 the model answers roughly 40 percent of clips at about 80
+        percent precision. Override per deployment with SIGNBRIDGE_ABSTAIN_THRESHOLD once it is
+        calibrated on real users.
+        """
+        if override is not None:
+            return float(override)
+        env = os.environ.get("SIGNBRIDGE_ABSTAIN_THRESHOLD")
+        if env:
+            try:
+                return float(env)
+            except ValueError:
+                pass
+        return float(self.meta.get("abstain_threshold", 0.5))
+
+    def recognize(self, frames: Iterable[Iterable[float]], top_k: int = 5,
+                  abstain_threshold: float | None = None) -> dict:
         feats = np.asarray(frames, dtype=np.float32)
         if feats.ndim != 2 or feats.shape[1] not in (FEAT_DIM, self.feat_dim):
             raise ValueError(
@@ -95,8 +114,15 @@ class SignRecognizer:
         logits = logits - logits.max()
         probs = np.exp(logits) / np.exp(logits).sum()
         order = np.argsort(-probs)[:top_k]
+        confidence = float(probs[order[0]]) if len(order) else 0.0
+        second = float(probs[order[1]]) if len(order) > 1 else 0.0
+        threshold = self.abstain_threshold(abstain_threshold)
         return {
             "top": [dict(self._label(int(i)), confidence=round(float(probs[i]), 4)) for i in order],
+            "confidence": round(confidence, 4),
+            "margin": round(confidence - second, 4),
+            "abstain_threshold": round(threshold, 4),
+            "abstain": bool(confidence < threshold),
             "frames_used": int(feats.shape[0]),
             "feature_dim": int(feats.shape[1]),
             "model": os.path.basename(self.model_path),

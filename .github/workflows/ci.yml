@@ -10,6 +10,7 @@ jobs:
           python-version: '3.11'
       - run: pip install numpy onnxruntime
       - run: python tests/test_model_smoke.py
+      - run: python tests/test_confidence.py
   gloss:
     # the text-to-gloss matcher is the part that must never quietly sign the wrong thing
     runs-on: ubuntu-latest

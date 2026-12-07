@@ -28,6 +28,17 @@ Two things follow.
 2. **The confidence gate is not optional.** Any interface that shows a sign without a confidence
    signal is promising the 40 to 53 percent number to someone who cannot check it.
 
+
+## Implemented
+
+The gate is in the serving code, not just in this document. `services/api/inference.py` returns
+`confidence`, `margin`, `abstain_threshold` and `abstain` on every recognition, and both
+`/v1/recognize/landmarks` and `/v1/recognize/video` pass them through. The default threshold is 0.5,
+recorded in `models/model_meta.json` with the curve it came from, and a deployment can override it
+with `SIGNBRIDGE_ABSTAIN_THRESHOLD` or per request. `tests/test_confidence.py` pins the contract:
+landmarks with no pose must abstain instead of returning a confident guess, and the CI model job
+runs it.
+
 ## Caveats worth keeping
 
 - The threshold has to be calibrated on real users, not on the held-out signer. What counts as

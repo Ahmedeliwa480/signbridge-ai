@@ -535,5 +535,7 @@
     "note": "same signers on both sides; memorisation-prone, not the product claim"
   },
   "previous_model": "models/v1/ (258-feature v1, kept so the old contract still runs)",
-  "license": "Apache-2.0 for the code; the trained weights derive from KArSL-502 and carry its research-use terms. See LICENSE and docs/LICENCES.md."
+  "license": "Apache-2.0 for the code; the trained weights derive from KArSL-502 and carry its research-use terms. See LICENSE and docs/LICENCES.md.",
+  "abstain_threshold": 0.5,
+  "abstain_note": "Confidence below this means ask for a repeat. Calibrated on held-out signers with a five-model ensemble: at 0.5 the model answers about 40 percent of clips at about 80 percent precision. Recalibrate on real users."
 }
