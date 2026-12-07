@@ -19,7 +19,12 @@ and their design choices are not made yet.
 | Isolated sign model | 502 KArSL-502 signs, trained on signers 01+02: **28.9 percent top-1 / 50.4 percent top-5 on 316 signs from a signer never seen in training** (signer 03). Same-signer validation reads 96.9 percent, but that is memorisation-prone and is not the claim. See docs/EVAL_SIGNER_INDEPENDENT.md |
 | ONNX export | Done: 12 KB graph plus a 2.9 MB external weights file, runs on CPU in milliseconds |
 | Inference API | Done: `/health`, `/v1/labels`, `/v1/recognize/landmarks`, `/v1/recognize/video` |
+| Arabic speech to text | Done: faster-whisper on CPU, local, no key. `POST /v1/speech/transcribe`. Measured limits in `docs/SPEECH.md` |
+| Text to sign input | Done: Arabic normalisation plus dictionary glossing over the 502 signs, with a labelled fuzzy fallback and per-request coverage. `POST /v1/text/gloss` |
+| Speech to signs | Done: audio in, transcript plus sign ids out. `POST /v1/speech/gloss` |
+| Arabic text to speech | Done: Egyptian Arabic voice (ar-EG), free and keyless. `POST /v1/speech/say` |
 | Continuous sentences | Not started. This is the hard research problem; see the roadmap |
+| Sentence-level translation | Not started. The gloss step is a dictionary, not a translator: it does not reorder Arabic into sign order |
 | Mobile app, avatar, design | Not started, deliberately. Options go to the product owner first |
 
 ## Why it is built in this order
@@ -33,7 +38,7 @@ data pipeline and the model, and treats the app as a client of a stable API.
 ## Repository map
 
 ```
-docs/            research, data audit, licences, architecture, roadmap, model card, collection protocol
+docs/            research, data audit, licences, architecture, roadmap, model card, speech side, collection protocol
 ml/              landmark extraction, training, evaluation, ONNX export
 services/api/    FastAPI inference service
 models/          exported ONNX model, label list, model metadata

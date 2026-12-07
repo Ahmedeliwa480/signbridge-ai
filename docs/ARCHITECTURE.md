@@ -43,16 +43,19 @@ training and serving (`ml/extract_landmarks.py` and `services/api/video.py` impl
 transform and are kept in sync by a shared contract test).
 
 **Recognition.** v0.2 is a two-layer bidirectional GRU with attention pooling, 502 classes,
-28.9 percent top-1 and 50.4 percent top-5 on a signer never seen in training (316 signs). The production target is a pose transformer with a
-conformer-style encoder, and for continuous signing the gloss-free pose-to-text decoder
-described in `RESEARCH.md` (AutoSign shape, Arabic decoder).
+28.9 percent top-1 and 50.4 percent top-5 on a signer never seen in training (316 signs). The
+production target is a pose transformer with a conformer-style encoder, and for continuous
+signing the gloss-free pose-to-text decoder described in `RESEARCH.md` (AutoSign shape, Arabic
+decoder).
 
 **Translation.** Gloss to Arabic sentence. Not built. Two candidate routes: a small seq2seq
 fine-tuned on ArabSign/Isharah annotations (research licence, so research only), or an
 LLM prompt layer once the gloss stream is reliable.
 
-**Speech.** Whisper for Arabic ASR, edge-tts for Egyptian Arabic output. Both free, both
-replaceable behind one interface.
+**Speech.** Built. faster-whisper (int8, CPU) for Arabic ASR and edge-tts ar-EG voices for
+output, both free and keyless, behind `services/api/speech.py`. Arabic text to sign ids is a
+normalising dictionary glosser with a labelled fuzzy fallback and per-request coverage
+(`ml/text_to_gloss.py`), not a translator. Measured round trip and its limits: `docs/SPEECH.md`.
 
 **Avatar.** SiGML played by JASigning, driven by the Arabic SiGML lexicon. Renders gloss by
 gloss. Not a translator, and the product copy has to say so.
