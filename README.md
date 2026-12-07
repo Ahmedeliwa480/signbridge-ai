@@ -26,6 +26,7 @@ and their design choices are not made yet.
 | Arabic text to speech | Done: Egyptian Arabic voice (ar-EG), free and keyless. `POST /v1/speech/say` |
 | Continuous sentences | Not started. This is the hard research problem; see the roadmap |
 | Sentence-level translation | Not started. The gloss step is a dictionary, not a translator: it does not reorder Arabic into sign order |
+| Recording page for new signers | Done, plain functional tool, no design: `web/record.html` records the core vocabulary in the browser, checks the landmarks as it goes, and `ml/import_recordings.py` imports it as training clips. See docs/RECORDING.md |
 | Mobile app, avatar, design | Not started, deliberately. Options go to the product owner first |
 
 **CI note:** GitHub Actions is currently failing to start runs for this repository with an
