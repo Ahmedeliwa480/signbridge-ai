@@ -30,6 +30,19 @@ Averaged over the two held-out signers: one training signer gives about 22 perce
 about 45 percent. Going from one signer to two roughly doubles top-1, and the second signer is
 worth far more than every modelling change measured below put together.
 
+That table mixes augmentation settings between rows, so here is the same comparison with one
+recipe throughout (hard augmentation, 30 epochs, two seeds per condition, held-out signer 02):
+
+| Training signers | Seeds | Top-1 |
+|---|---|---|
+| 01 only | 2 | 26.5%, 28.6% |
+| 03 only | 2 | 22.2%, 20.5% |
+| 01 + 03 | 5 | mean 48.5%, sd 1.5 |
+
+One signer lands at 20 to 29 percent, two land at 48.5. A margin of about 20 points against a
+run-to-run spread of 1.5 to 3, which is why this is the one claim in this file that survives the
+noise measurement in Result 4.
+
 ## Result 2: augmentation and ensembling help, but by single digits
 
 Same held-out signer (02), same 145 signs, two training signers:
