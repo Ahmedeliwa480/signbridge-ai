@@ -1,6 +1,6 @@
 {
   "name": "signbridge-sign-gru",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "task": "isolated Egyptian Sign Language recognition (KArSL-502)",
   "vocabulary": 502,
   "trained_on_signers": [
@@ -8,26 +8,15 @@
     "02"
   ],
   "n_clips": 13557,
-  "epochs": 11,
+  "epochs": 9,
+  "feat_dim": 306,
+  "feature_layout": "v2_handshape: 258 base landmarks + 46 handshape + 2 normalisation markers (docs/FEATURES.md, docs/HANDSHAPE.md)",
   "input": {
-    "type": "mediapipe_holistic_landmarks",
-    "features": 258,
-    "frames": 8
+    "type": "mediapipe_holistic_landmarks_plus_handshape",
+    "frames": 8,
+    "base_features": 258,
+    "model_features": 306
   },
-  "held_out_eval": {
-    "signer": "03",
-    "signs": 316,
-    "clips": 2245,
-    "top1": 0.2886,
-    "top5": 0.5038,
-    "source": "models/eval_signer_independent.json"
-  },
-  "same_signer_validation": {
-    "top1": 0.9687,
-    "top5": 0.9975,
-    "note": "same signers on both sides; memorisation-prone, not the product claim"
-  },
-  "license": "Apache-2.0 for the code; the trained weights derive from KArSL-502 and carry its research-use terms. See LICENSE and docs/LICENCES.md.",
   "sign_ids": [
     1,
     2,
@@ -531,5 +520,20 @@
     500,
     501,
     502
-  ]
+  ],
+  "held_out_eval": {
+    "signer": "03",
+    "signs": 316,
+    "clips": 2245,
+    "top1": 0.3697,
+    "top5": 0.6045,
+    "source": "models/eval_v2_handshape.json"
+  },
+  "same_signer_validation": {
+    "top1": 0.9833,
+    "top5": 0.998,
+    "note": "same signers on both sides; memorisation-prone, not the product claim"
+  },
+  "previous_model": "models/v1/ (258-feature v1, kept so the old contract still runs)",
+  "license": "Apache-2.0 for the code; the trained weights derive from KArSL-502 and carry its research-use terms. See LICENSE and docs/LICENCES.md."
 }

@@ -86,6 +86,8 @@ def health():
         "model": os.path.basename(rec.model_path),
         "classes": len(rec.sign_ids),
         "feature_dim": FEAT_DIM,
+        "model_feature_dim": getattr(rec, "feat_dim", FEAT_DIM),
+        "handshape": bool(getattr(rec, "wants_handshape", False)),
         "trained_on": rec.meta.get("trained_on"),
     }
 

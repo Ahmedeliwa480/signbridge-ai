@@ -24,7 +24,7 @@ full-vocabulary claim.
 
 | Measure | Top-1 | Top-5 |
 |---|---|---|
-| Held-out signer 03 (signer-independent) | **28.9%** | **50.4%** |
+| Held-out signer 03 (signer-independent), shipped v0.3 with handshape features | **37.0%** | **60.5%** |
 | Same-signer validation, signers 01/02 (memorisation-prone) | 96.9% | 99.8% |
 
 The 68.0-point gap is the finding. The model largely

@@ -17,7 +17,8 @@ def main():
     with open(META, encoding="utf-8") as fh:
         meta = json.load(fh)
     sess = ort.InferenceSession(MODEL, providers=["CPUExecutionProvider"])
-    x = np.zeros((1, 8, 258), dtype=np.float32)
+    feat_dim = int(meta.get("feat_dim", 258))
+    x = np.zeros((1, 8, feat_dim), dtype=np.float32)
     logits = sess.run(None, {sess.get_inputs()[0].name: x})[0]
     assert logits.shape == (1, len(meta["sign_ids"])), logits.shape
     probs = np.exp(logits - logits.max())

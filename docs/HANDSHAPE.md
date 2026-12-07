@@ -1,5 +1,9 @@
 # Handshape features: what changed and what it bought
 
+This is the shipped feature set as of model v0.3.0. The API accepts the base 258 landmarks and
+builds this block internally, so clients did not have to change; the 258-feature v1 model is kept
+in `models/v1/` for comparison.
+
 The digits exposed the weakness. Signs 1 to 5 in KArSL are 0 to 4, they are static, and the
 GRU classifier scored 0 percent on them for a signer it had never seen. The 258-number landmark
 vector says where the hands are, but nothing about how the fingers are shaped, so on a sign with

@@ -59,9 +59,10 @@ percent top-5 at matched epochs, and takes the digits from 0 to 30 percent. Per-
 normalisation on top of that helps the low-motion classes and costs the high-motion ones, netting
 slightly lower overall. Full table, layout and caveats: `docs/HANDSHAPE.md`.
 
-The default shipped model in `models/` is still the 258-feature v1, so the API contract has not
-changed under anyone's feet. Moving the API to v2 is the next step and will land as one change
-with its own evaluation.
+v2 is now the default shipped model in `models/` (306 features per frame, `feat_dim` in the
+metadata). The API still accepts the 258-landmark contract and builds the handshape block itself,
+so nothing that already spoke v1 had to change. The v1 model is kept under `models/v1/` for
+comparison.
 
 ## Architecture
 
