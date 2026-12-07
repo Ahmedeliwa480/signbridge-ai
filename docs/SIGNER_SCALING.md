@@ -48,6 +48,23 @@ in this table together is worth about 4 points. One extra training signer is wor
 Training-signer validation accuracy in every one of these runs is 99 to 100 percent. The model is
 not underfitting the people it has seen; it is memorising them. That is the whole problem.
 
+
+## Result 3: inference-time averaging does not help, the ensemble does
+
+Same held-out signer (02), same 145 signs, two trained models. `ml/tta_eval.py` averages the
+prediction over five nearby 8-frame windows, which was the obvious free win to try.
+
+| Configuration | Top-1 | Top-5 |
+|---|---|---|
+| One model, one window | 50.4% | 77.6% |
+| One model, averaged over 5 windows | 50.4% | 77.0% |
+| Two models, one window each | 51.7% | 78.2% |
+| Two models, averaged over 5 windows | 51.5% | 78.6% |
+
+Time-shift averaging changes nothing on top-1 and slightly hurts top-5, so it is not worth the
+extra inference cost. Averaging two models is worth about 1.3 points and is what to ship if the
+extra forward pass is acceptable.
+
 ## What this means for the 80 to 85 percent target
 
 Each additional training signer has been worth roughly +15 to +22 points so far, and the curve has

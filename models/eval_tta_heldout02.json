@@ -1,0 +1,28 @@
+{
+  "test_dir": "/downloads/karsl/c_test_v2",
+  "weights": [
+    "artifacts/exp_core145/base_hard_s1.pt",
+    "artifacts/exp_core145/base_hard_s2.pt"
+  ],
+  "n_clips": 835,
+  "n_classes": 145,
+  "test_signers": [
+    "02"
+  ],
+  "base": {
+    "top1": 0.5042,
+    "top5": 0.776
+  },
+  "tta": {
+    "top1": 0.5042,
+    "top5": 0.7701
+  },
+  "ens": {
+    "top1": 0.5174,
+    "top5": 0.782
+  },
+  "ens_tta": {
+    "top1": 0.515,
+    "top5": 0.7856
+  }
+}
