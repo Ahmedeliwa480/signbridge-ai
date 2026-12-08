@@ -67,9 +67,15 @@ def metrics(p, y):
 
 def load_model(path):
     ckpt = torch.load(path, map_location="cpu")
-    model = SignNet(ckpt["feat_dim"], len(ckpt["sign_ids"]), hidden=128, layers=2,
-                    dropout=0.2, pooling="attn")
-    model.load_state_dict(ckpt["state_dict"])
+    sd = ckpt["state_dict"]
+    # Read the architecture off the weights, so an ensemble can mix configs
+    # (128 and 192 hidden, attention or mean pooling) instead of only seeds.
+    hidden = sd["gru.weight_ih_l0"].shape[0] // 3
+    layers = 2 if any(k.startswith("gru.weight_ih_l1") for k in sd) else 1
+    pooling = "attn" if any(k.startswith("att.") for k in sd) else "mean"
+    model = SignNet(ckpt["feat_dim"], len(ckpt["sign_ids"]), hidden=hidden, layers=layers,
+                    dropout=0.0, pooling=pooling)
+    model.load_state_dict(sd)
     model.eval()
     return model, len(ckpt["sign_ids"]), ckpt["sign_ids"]
 

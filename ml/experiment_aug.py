@@ -279,6 +279,8 @@ def main():
         "base_aug":  dict(hidden=128, layers=2, dropout=0.2, pooling="attn", lr=3e-3, weight_decay=1e-4, batch_size=64, label_smoothing=0.05, augment=True),
         "base_hard": dict(hidden=128, layers=2, dropout=0.2, pooling="attn", lr=3e-3, weight_decay=1e-4, batch_size=64, label_smoothing=0.05, augment=True, strength=2.0),
         "base_hard3": dict(hidden=128, layers=2, dropout=0.2, pooling="attn", lr=3e-3, weight_decay=1e-4, batch_size=64, label_smoothing=0.05, augment=True, strength=3.0),
+        "hard_lr5":  dict(hidden=128, layers=2, dropout=0.2, pooling="attn", lr=5e-3, weight_decay=1e-4, batch_size=64, label_smoothing=0.05, augment=True, strength=2.0),
+        "hard_lr1":  dict(hidden=128, layers=2, dropout=0.2, pooling="attn", lr=1e-3, weight_decay=1e-4, batch_size=64, label_smoothing=0.05, augment=True, strength=2.0),
         "wide_aug":  dict(hidden=192, layers=2, dropout=0.3, pooling="attn", lr=2e-3, weight_decay=3e-4, batch_size=64, label_smoothing=0.08, augment=True),
         "wide_aug_mean": dict(hidden=192, layers=2, dropout=0.3, pooling="mean", lr=2e-3, weight_decay=3e-4, batch_size=64, label_smoothing=0.08, augment=True),
         "wide_aug_lowlr": dict(hidden=192, layers=2, dropout=0.3, pooling="attn", lr=1e-3, weight_decay=3e-4, batch_size=64, label_smoothing=0.08, augment=True),
