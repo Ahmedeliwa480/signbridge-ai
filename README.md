@@ -5,6 +5,10 @@ Bidirectional Arabic sign language platform. Egyptian Sign Language first.
 Sign to text and voice. Text and speech to sign. A live two-way conversation mode. A Sign
 Academy that teaches the language rather than just translating it.
 
+**The app is a separate repository: [`ishara-app`](https://github.com/Ahmedeliwa480/ishara-app)** —
+Flutter, web and mobile from one codebase. This repository is the engine: the model, the API, the
+data pipeline and the numbers. That one is the client, and it holds the design tokens.
+
 This repository holds the research, the data audit, the model pipeline and the inference
 service. Status: the first vertical slice is working end to end on free infrastructure, on
 the standard Arabic benchmark. Product UI, app and avatar come after the model and backend,
