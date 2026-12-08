@@ -28,10 +28,12 @@ Top-5 moves the same way: 77.3 to 79.3 percent in the 50-clip run.
 
 ## What it means
 
-Entropy-based LayerNorm adaptation is a small, consistent gain: about +1 point on top-1, better on
-top-5, positive in every split tested, and it costs one extra pass over clips the user was going
-to record anyway. It is worth shipping as onboarding calibration, and it is worth nothing as a
-route to the 80 to 85 percent target.
+Entropy-based LayerNorm adaptation is a small gain on one signer and a small loss on the other.
+Held-out signer 02: 50.1 to 50.8 with 50 calibration clips, 50.4 to 51.6 with 100. Held-out signer
+03: 38.4 to 37.7 with 50, 37.8 to 37.1 with 100. Both directions are inside the noise floor, so
+onboarding calibration is **not established** as a gain and must not be presented as one. It costs
+one extra pass over clips the user records anyway, so it can stay in the pipeline as a no-op until a
+third signer says something different.
 
 Pseudo-labelling makes things worse by 4 to 6 points. That is the expected failure mode: with two
 training signers the model's confident mistakes on a new person are systematic, so training on them

@@ -1,0 +1,35 @@
+{
+  "encoder": "artifacts/ssl_all.pt",
+  "train": "/downloads/karsl/c_train_v2_s12",
+  "test": "/downloads/karsl/c_test_v2_s3",
+  "n_train": 3690,
+  "n_test": 529,
+  "n_classes": 145,
+  "train_signers": [
+    "01",
+    "02"
+  ],
+  "test_signers": [
+    "03"
+  ],
+  "results": [
+    {
+      "seed": 1,
+      "chosen_epoch": 27,
+      "val_top1": 0.9477,
+      "test_top1": 0.38,
+      "test_top5": 0.6786
+    },
+    {
+      "seed": 2,
+      "chosen_epoch": 22,
+      "val_top1": 0.9533,
+      "test_top1": 0.4121,
+      "test_top5": 0.6711
+    }
+  ],
+  "mean": {
+    "test_top1": 0.3961,
+    "test_top5": 0.6748
+  }
+}
