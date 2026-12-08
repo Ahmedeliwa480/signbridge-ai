@@ -54,6 +54,7 @@ sign inside the frame.</p>
 <div class="row">
   <span id="count">0 clips recorded</span>
   <button id="download" disabled>Download clips</button>
+  <button id="share" disabled>Share clips</button>
   <button id="clear" disabled>Clear</button>
 </div>
 
@@ -202,6 +203,7 @@ function finishClip() {
 function render() {
   $("count").textContent = `${clips.length} clips recorded`;
   $("download").disabled = clips.length === 0;
+  $("share").disabled = clips.length === 0 || !canShareFiles();
   $("clear").disabled = clips.length === 0;
   const bySign = new Map();
   clips.forEach((c) => bySign.set(c.sign_id, (bySign.get(c.sign_id) || 0) + 1));
@@ -259,9 +261,8 @@ if (!$("consent").checked) { log("consent is required before recording or downlo
   current = { frames: [], startedAt: performance.now() };
 };
 
-$("download").onclick = () => {
-if (!$("consent").checked) { log("consent is required before recording or downloading"); return; }
-  const payload = {
+function buildPayload() {
+  return {
     format: "signbridge-recordings-v1",
     feature_dim: FEAT_DIM,
     clip_frames: CLIP_FRAMES,
@@ -275,6 +276,31 @@ if (!$("consent").checked) { log("consent is required before recording or downlo
     },
     clips,
   };
+}
+
+function canShareFiles() {
+  try {
+    return !!(navigator.canShare && navigator.canShare({ files: [new File(["{}"], "x.json", { type: "application/json" })] }));
+  } catch (e) { return false; }
+}
+
+$("share").onclick = async () => {
+  if (!$("consent").checked) { log("consent is required before recording or downloading"); return; }
+  const payload = buildPayload();
+  const name = `signbridge-${payload.recorded_by}-${Date.now()}.json`;
+  const file = new File([JSON.stringify(payload)], name, { type: "application/json" });
+  if (!canShareFiles()) { log("this browser cannot share a file; use Download clips"); return; }
+  try {
+    await navigator.share({ files: [file], title: "SignBridge recordings" });
+    log("shared " + name);
+  } catch (e) {
+    log("share cancelled: " + (e && e.message ? e.message : e));
+  }
+};
+
+$("download").onclick = () => {
+if (!$("consent").checked) { log("consent is required before recording or downloading"); return; }
+  const payload = buildPayload();
   const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
