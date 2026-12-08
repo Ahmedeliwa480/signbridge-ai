@@ -1,0 +1,899 @@
+{
+  "name": "SignBridge core vocabulary v1",
+  "criterion": "High-utility everyday and clinical communication: the concepts a deaf patient or a deaf person meeting a hearing stranger needs first. Chosen by category before any accuracy was measured, so the set is not filtered by what the model happens to do well. Excludes the Arabic alphabet (signs 32-70, fingerspelling, a separate capability) and rare conditions, religious and ceremonial vocabulary, and household items unlikely in a first conversation.",
+  "size": 145,
+  "sign_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    77,
+    80,
+    82,
+    88,
+    90,
+    92,
+    93,
+    94,
+    98,
+    100,
+    101,
+    104,
+    107,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    129,
+    130,
+    132,
+    134,
+    135,
+    136,
+    137,
+    141,
+    147,
+    148,
+    149,
+    157,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    169,
+    170,
+    173,
+    174,
+    175,
+    181,
+    182,
+    183,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    202,
+    203,
+    204,
+    207,
+    208,
+    216,
+    217,
+    218,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    235,
+    237,
+    238,
+    239,
+    255,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    293,
+    294,
+    295,
+    299,
+    302,
+    304,
+    306,
+    312,
+    315,
+    316,
+    318,
+    321,
+    325,
+    327,
+    328,
+    341,
+    346,
+    347,
+    349,
+    462,
+    468,
+    484,
+    489,
+    491,
+    496,
+    497,
+    498,
+    501,
+    502
+  ],
+  "groups": {
+    "numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "clinical": [
+      88,
+      92,
+      93,
+      94,
+      98,
+      100,
+      101,
+      104,
+      107,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      129,
+      130,
+      132,
+      134,
+      135,
+      136,
+      137,
+      141,
+      147,
+      148,
+      149,
+      157,
+      159
+    ],
+    "body": [
+      77,
+      80,
+      82,
+      90
+    ],
+    "actions": [
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      169,
+      170,
+      173,
+      174,
+      175,
+      181,
+      182,
+      183,
+      189,
+      190,
+      191
+    ],
+    "people": [
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      202,
+      203,
+      204,
+      207,
+      208,
+      216,
+      217,
+      218,
+      223
+    ],
+    "qualities": [
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      235,
+      237,
+      238,
+      239,
+      255
+    ],
+    "positions": [
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288
+    ],
+    "social": [
+      289,
+      290,
+      293,
+      294,
+      295,
+      299,
+      302,
+      304,
+      306,
+      312,
+      315,
+      316,
+      318,
+      321,
+      325,
+      327,
+      328,
+      341,
+      346,
+      347,
+      349
+    ],
+    "jobs": [
+      462,
+      468,
+      484,
+      489,
+      491,
+      496,
+      497,
+      498,
+      501,
+      502
+    ]
+  },
+  "labels": {
+    "1": {
+      "arabic": 0,
+      "english": 0
+    },
+    "2": {
+      "arabic": 1,
+      "english": 1
+    },
+    "3": {
+      "arabic": 2,
+      "english": 2
+    },
+    "4": {
+      "arabic": 3,
+      "english": 3
+    },
+    "5": {
+      "arabic": 4,
+      "english": 4
+    },
+    "6": {
+      "arabic": 5,
+      "english": 5
+    },
+    "7": {
+      "arabic": 6,
+      "english": 6
+    },
+    "8": {
+      "arabic": 7,
+      "english": 7
+    },
+    "9": {
+      "arabic": 8,
+      "english": 8
+    },
+    "10": {
+      "arabic": 9,
+      "english": 9
+    },
+    "11": {
+      "arabic": 10,
+      "english": 10
+    },
+    "77": {
+      "arabic": "رئتان",
+      "english": "lungs"
+    },
+    "80": {
+      "arabic": "وجه",
+      "english": "Face"
+    },
+    "82": {
+      "arabic": "كبد",
+      "english": "liver"
+    },
+    "88": {
+      "arabic": "قلب",
+      "english": "heart"
+    },
+    "90": {
+      "arabic": "عضلة",
+      "english": "muscle"
+    },
+    "92": {
+      "arabic": "مستشفى",
+      "english": "hospital"
+    },
+    "93": {
+      "arabic": "إسعافات أولية",
+      "english": "first aid"
+    },
+    "94": {
+      "arabic": "جرح نازف",
+      "english": "wound"
+    },
+    "98": {
+      "arabic": "شاش / ضمادة",
+      "english": "gauze"
+    },
+    "100": {
+      "arabic": "صيدلية",
+      "english": "pharmacy"
+    },
+    "101": {
+      "arabic": "تحليل دم",
+      "english": "blood analysis"
+    },
+    "104": {
+      "arabic": "ميزان حرارة",
+      "english": "thermometer"
+    },
+    "107": {
+      "arabic": "نبض القلب",
+      "english": "pulse"
+    },
+    "110": {
+      "arabic": "صورة اشعة",
+      "english": "ray photo"
+    },
+    "111": {
+      "arabic": "التهاب",
+      "english": "inflammation"
+    },
+    "112": {
+      "arabic": "تورم",
+      "english": "swelling"
+    },
+    "113": {
+      "arabic": "زكام",
+      "english": "cold"
+    },
+    "114": {
+      "arabic": "عدوى",
+      "english": "infection"
+    },
+    "115": {
+      "arabic": "صداع",
+      "english": "headache"
+    },
+    "116": {
+      "arabic": "ألم",
+      "english": "pain"
+    },
+    "117": {
+      "arabic": "حمى",
+      "english": "fever"
+    },
+    "118": {
+      "arabic": "إسهال",
+      "english": "diarrhea"
+    },
+    "119": {
+      "arabic": "إمساك",
+      "english": "constipation"
+    },
+    "120": {
+      "arabic": "مغص",
+      "english": "colic"
+    },
+    "121": {
+      "arabic": "مرض السكر / سكري",
+      "english": "diabetes"
+    },
+    "129": {
+      "arabic": "ضغط الدم",
+      "english": "blood pressure"
+    },
+    "130": {
+      "arabic": "حساسية",
+      "english": "allergy"
+    },
+    "132": {
+      "arabic": "دواء",
+      "english": "medicine"
+    },
+    "134": {
+      "arabic": "مريض / مرض",
+      "english": "sick"
+    },
+    "135": {
+      "arabic": "كبسولة",
+      "english": "capsule"
+    },
+    "136": {
+      "arabic": "دواء شراب",
+      "english": "liquid medicine"
+    },
+    "137": {
+      "arabic": "مرهم",
+      "english": "ointment"
+    },
+    "141": {
+      "arabic": "تطعيم",
+      "english": "inoculation"
+    },
+    "147": {
+      "arabic": "بكتريا",
+      "english": "bacterium"
+    },
+    "148": {
+      "arabic": "جرثومة",
+      "english": "microbe"
+    },
+    "149": {
+      "arabic": "فيروس",
+      "english": "virus"
+    },
+    "157": {
+      "arabic": "مناعة",
+      "english": "immunity"
+    },
+    "159": {
+      "arabic": "معافى",
+      "english": "healthy"
+    },
+    "160": {
+      "arabic": "يأكل",
+      "english": "eat"
+    },
+    "161": {
+      "arabic": "يشرب",
+      "english": "drink"
+    },
+    "162": {
+      "arabic": "ينام",
+      "english": "sleep"
+    },
+    "163": {
+      "arabic": "يستيقظ",
+      "english": "wake up"
+    },
+    "164": {
+      "arabic": "يسمع",
+      "english": "hear"
+    },
+    "165": {
+      "arabic": "يسكت",
+      "english": "silence"
+    },
+    "166": {
+      "arabic": "يشم",
+      "english": "inhale"
+    },
+    "169": {
+      "arabic": "يفتح",
+      "english": "open"
+    },
+    "170": {
+      "arabic": "يقفل ( يغلق )",
+      "english": "close"
+    },
+    "173": {
+      "arabic": "يمشي",
+      "english": "walk"
+    },
+    "174": {
+      "arabic": "يحب",
+      "english": "love"
+    },
+    "175": {
+      "arabic": "يكره",
+      "english": "hate"
+    },
+    "181": {
+      "arabic": "يفكر",
+      "english": "think"
+    },
+    "182": {
+      "arabic": "يساعد",
+      "english": "help"
+    },
+    "183": {
+      "arabic": "يدخن",
+      "english": "smoke"
+    },
+    "189": {
+      "arabic": "يقف",
+      "english": "stand"
+    },
+    "190": {
+      "arabic": "يستحم",
+      "english": "bathe"
+    },
+    "191": {
+      "arabic": "يدخل",
+      "english": "enter"
+    },
+    "192": {
+      "arabic": "أسرة",
+      "english": "family"
+    },
+    "193": {
+      "arabic": "جدة",
+      "english": "grandmother"
+    },
+    "194": {
+      "arabic": "جد",
+      "english": "grandfather"
+    },
+    "195": {
+      "arabic": "أب",
+      "english": "father"
+    },
+    "196": {
+      "arabic": "أم",
+      "english": "mother"
+    },
+    "197": {
+      "arabic": "أخت",
+      "english": "sister"
+    },
+    "198": {
+      "arabic": "أخ",
+      "english": "brother"
+    },
+    "199": {
+      "arabic": "بنت",
+      "english": "girl"
+    },
+    "200": {
+      "arabic": "رضيع",
+      "english": "baby"
+    },
+    "202": {
+      "arabic": "رجل",
+      "english": "man"
+    },
+    "203": {
+      "arabic": "شاب",
+      "english": "young man"
+    },
+    "204": {
+      "arabic": "شابة",
+      "english": "young woman"
+    },
+    "207": {
+      "arabic": "حمل",
+      "english": "pregnant"
+    },
+    "208": {
+      "arabic": "ولادة",
+      "english": "childbirth"
+    },
+    "216": {
+      "arabic": "ابن",
+      "english": "son"
+    },
+    "217": {
+      "arabic": "ابنة",
+      "english": "daughter"
+    },
+    "218": {
+      "arabic": "ناس",
+      "english": "people"
+    },
+    "223": {
+      "arabic": "طفل",
+      "english": "child"
+    },
+    "224": {
+      "arabic": "جميل",
+      "english": "beautiful"
+    },
+    "225": {
+      "arabic": "قبيح",
+      "english": "ugly"
+    },
+    "226": {
+      "arabic": "طويل",
+      "english": "long"
+    },
+    "227": {
+      "arabic": "قصير",
+      "english": "short"
+    },
+    "228": {
+      "arabic": "نحيف",
+      "english": "thin"
+    },
+    "229": {
+      "arabic": "سمين",
+      "english": "fat"
+    },
+    "230": {
+      "arabic": "غني",
+      "english": "rich"
+    },
+    "231": {
+      "arabic": "فقير",
+      "english": "poor"
+    },
+    "235": {
+      "arabic": "قلق",
+      "english": "worried"
+    },
+    "237": {
+      "arabic": "خائف",
+      "english": "afraid"
+    },
+    "238": {
+      "arabic": "سعيد (مسرور)",
+      "english": "happy"
+    },
+    "239": {
+      "arabic": "حزين",
+      "english": "sad"
+    },
+    "255": {
+      "arabic": "تعب",
+      "english": "tired"
+    },
+    "273": {
+      "arabic": "أمام",
+      "english": "in front of"
+    },
+    "274": {
+      "arabic": "بجانب",
+      "english": "side"
+    },
+    "275": {
+      "arabic": "بعيد",
+      "english": "far"
+    },
+    "276": {
+      "arabic": "بين",
+      "english": "between"
+    },
+    "277": {
+      "arabic": "تحت",
+      "english": "under"
+    },
+    "278": {
+      "arabic": "حول",
+      "english": "around"
+    },
+    "279": {
+      "arabic": "خارج",
+      "english": "outside"
+    },
+    "280": {
+      "arabic": "خلف",
+      "english": "back"
+    },
+    "281": {
+      "arabic": "داخل",
+      "english": "inside"
+    },
+    "282": {
+      "arabic": "فوق",
+      "english": "up"
+    },
+    "283": {
+      "arabic": "قريب",
+      "english": "near"
+    },
+    "284": {
+      "arabic": "من خلال",
+      "english": "through"
+    },
+    "285": {
+      "arabic": "هنا",
+      "english": "here"
+    },
+    "286": {
+      "arabic": "هناك",
+      "english": "there"
+    },
+    "287": {
+      "arabic": "يسار",
+      "english": "left"
+    },
+    "288": {
+      "arabic": "يمين",
+      "english": "right"
+    },
+    "289": {
+      "arabic": "أهلا وسهلاً",
+      "english": "welcome"
+    },
+    "290": {
+      "arabic": "السلام عليكم",
+      "english": "greeting"
+    },
+    "293": {
+      "arabic": "شكراً",
+      "english": "thanks"
+    },
+    "294": {
+      "arabic": "صديق",
+      "english": "friend"
+    },
+    "295": {
+      "arabic": "ضيف",
+      "english": "guest"
+    },
+    "299": {
+      "arabic": "بيت",
+      "english": "house"
+    },
+    "302": {
+      "arabic": "باب",
+      "english": "door"
+    },
+    "304": {
+      "arabic": "غرفة",
+      "english": "room"
+    },
+    "306": {
+      "arabic": "سرير",
+      "english": "bed"
+    },
+    "312": {
+      "arabic": "مطبخ",
+      "english": "kitchen"
+    },
+    "315": {
+      "arabic": "طبق ( صحن)",
+      "english": "dish"
+    },
+    "316": {
+      "arabic": "سكين",
+      "english": "knife"
+    },
+    "318": {
+      "arabic": "ملعقة",
+      "english": "spoon"
+    },
+    "321": {
+      "arabic": "كأس ( كوب)",
+      "english": "cup"
+    },
+    "325": {
+      "arabic": "طاولة",
+      "english": "table"
+    },
+    "327": {
+      "arabic": "دورة مياه (حمام)",
+      "english": "bathroom"
+    },
+    "328": {
+      "arabic": "كرسي",
+      "english": "chair"
+    },
+    "341": {
+      "arabic": "هاتف ( تلفون)",
+      "english": "telephone"
+    },
+    "346": {
+      "arabic": "مفتاح",
+      "english": "key"
+    },
+    "347": {
+      "arabic": "مروحة",
+      "english": "fan"
+    },
+    "349": {
+      "arabic": "كهرباء",
+      "english": "electrics"
+    },
+    "462": {
+      "arabic": "سائق",
+      "english": "driver"
+    },
+    "468": {
+      "arabic": "مترجم لغة الإشارة",
+      "english": "Sign language translator"
+    },
+    "484": {
+      "arabic": "ضابط",
+      "english": "policeman"
+    },
+    "489": {
+      "arabic": "رجل إطفاء / دفاع مدني",
+      "english": "fireman"
+    },
+    "491": {
+      "arabic": "معلم / مدرس",
+      "english": "teacher"
+    },
+    "496": {
+      "arabic": "صيدلي",
+      "english": "pharmacist"
+    },
+    "497": {
+      "arabic": "طبيب",
+      "english": "doctor"
+    },
+    "498": {
+      "arabic": "ممرضة",
+      "english": "nurse"
+    },
+    "501": {
+      "arabic": "انتقال",
+      "english": "traveling"
+    },
+    "502": {
+      "arabic": "تعيين",
+      "english": "appointment"
+    }
+  }
+}

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SignBridge recording page</title>
+<style>
+  /* Deliberately plain: this is a data collection tool, not a product screen. */
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 720px; line-height: 1.5; }
+  video { width: 100%; max-width: 480px; background: #000; border-radius: 4px; }
+  .row { display: flex; gap: 1rem; align-items: center; margin: .5rem 0; flex-wrap: wrap; }
+  .ok { color: #0a7d32; } .bad { color: #b3261e; }
+  #log { font-family: ui-monospace, monospace; font-size: 13px; max-height: 180px; overflow: auto;
+         background: #f6f6f6; padding: .5rem; border-radius: 4px; white-space: pre-wrap; }
+  button { padding: .45rem .9rem; font-size: 1rem; }
+  table { border-collapse: collapse; font-size: 14px; }
+  td, th { border-bottom: 1px solid #ddd; padding: .2rem .6rem; text-align: left; }
+</style>
+</head>
+<body>
+<h1>SignBridge recording page</h1>
+<p>Records one signer performing the core vocabulary and exports the clips in the format the
+training pipeline reads. No account, no upload: everything stays in this browser until you press
+download. Stand so your shoulders and both hands are in frame, face the camera, keep the whole
+sign inside the frame.</p>
+
+<div class="row" id="consentblock" style="display:block;max-width:980px">
+  <label style="display:block;line-height:1.6">
+    <input type="checkbox" id="consent">
+    <b>Consent (required before recording)</b><br>
+    I agree that the clips I record on this page may be used to train SignBridge's Egyptian Sign
+    Language recognition model, and that the trained model may be published. No clip of me will be
+    published. I can ask for my recordings to be deleted at any time by emailing the project, and
+    they will be removed from the training set. I am 18 or older, or a parent or guardian agrees
+    on my behalf.
+  </label>
+  <div id="consentver" style="opacity:.7;font-size:.85em">consent statement v1, 8 December 2026</div>
+</div>
+
+<div class="row">
+  <label>Signer id <input id="signer" value="04" size="6"></label>
+  <label>Sign <select id="sign" style="min-width:320px;max-width:100%"></select></label>
+  <button id="start">Start camera</button>
+</div>
+
+<div class="row">
+  <video id="video" playsinline muted></video>
+</div>
+
+<div class="row">
+  <button id="record" disabled>Record this sign</button>
+  <span id="status">camera off</span>
+</div>
+
+<div class="row">
+  <span id="count">0 clips recorded</span>
+  <button id="download" disabled>Download clips</button>
+  <button id="clear" disabled>Clear</button>
+</div>
+
+<table id="table"><thead><tr><th>sign</th><th>clips</th></tr></thead><tbody></tbody></table>
+<div id="log"></div>
+
+<script type="module">
+import { FilesetResolver, PoseLandmarker, HandLandmarker } from
+  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+
+const CORE_URL = "../models/core_vocabulary.json";
+const LABELS_URL = "../models/karsl502_labels.json";
+const POSE_DIM = 33 * 4, HAND_DIM = 21 * 3, FEAT_DIM = POSE_DIM + 2 * HAND_DIM; // 258
+const CLIP_FRAMES = 8, CAPTURE_MS = 2400;
+
+const $ = (id) => document.getElementById(id);
+const log = (m) => { $("log").textContent = m + "\n" + $("log").textContent; };
+let pose, hands, stream, running = false, lastVideoTime = -1;
+let current = null;            // {frames: [], startedAt}
+const clips = [];              // finished clips
+let labels = [];
+let english = [];
+
+// Same normalisation as ml/extract_landmarks.py: shoulder midpoint and width.
+function frameFeatures(poseLm, handLms) {
+  const f = new Float32Array(FEAT_DIM);
+  if (poseLm && poseLm.length >= 33) {
+    const l = poseLm[11], r = poseLm[12];
+    const mx = (l.x + r.x) / 2, my = (l.y + r.y) / 2;
+    let w = Math.hypot(l.x - r.x, l.y - r.y);
+    if (!isFinite(w) || w < 1e-3) w = 1;
+    for (let i = 0; i < 33; i++) {
+      const p = poseLm[i];
+      f[i * 4 + 0] = (p.x - mx) / w;
+      f[i * 4 + 1] = (p.y - my) / w;
+      f[i * 4 + 2] = (p.z || 0) / w;
+      f[i * 4 + 3] = p.visibility ?? 1;
+    }
+  }
+  const ordered = (handLms || []).slice().sort((a, b) => a[0].x - b[0].x).slice(0, 2);
+  ordered.forEach((hand, slot) => {
+    const off = POSE_DIM + slot * HAND_DIM;
+    for (let i = 0; i < 21; i++) {
+      const p = hand[i];
+      const l = poseLm ? poseLm[11] : { x: 0, y: 0 }, r = poseLm ? poseLm[12] : { x: 0, y: 0 };
+      const mx = (l.x + r.x) / 2, my = (l.y + r.y) / 2;
+      let w = Math.hypot(l.x - r.x, l.y - r.y);
+      if (!isFinite(w) || w < 1e-3) w = 1;
+      f[off + i * 3 + 0] = (p.x - mx) / w;
+      f[off + i * 3 + 1] = (p.y - my) / w;
+      f[off + i * 3 + 2] = (p.z || 0) / w;
+    }
+  });
+  return Array.from(f);
+}
+
+function motion(frames) {
+  if (frames.length < 2) return 0;
+  let s = 0, n = 0;
+  for (let t = 1; t < frames.length; t++) {
+    for (let i = 0; i < FEAT_DIM; i += 4) {
+      s += Math.abs(frames[t][i] - frames[t - 1][i]); n++;
+    }
+  }
+  return n ? s / n : 0;
+}
+
+function downsample(frames, n) {
+  if (frames.length <= n) return frames;
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(frames[Math.round(i * (frames.length - 1) / (n - 1))]);
+  return out;
+}
+
+async function init() {
+  const fileset = await FilesetResolver.forVisionTasks(
+    "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+  pose = await PoseLandmarker.createFromOptions(fileset, {
+    baseOptions: { modelAssetPath:
+      "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+      delegate: "GPU" },
+    runningMode: "VIDEO", numPoses: 1 });
+  hands = await HandLandmarker.createFromOptions(fileset, {
+    baseOptions: { modelAssetPath:
+      "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+      delegate: "GPU" },
+    runningMode: "VIDEO", numHands: 2 });
+  log("models loaded");
+}
+
+function loop() {
+  if (!running) return;
+  const v = $("video");
+  if (v.currentTime !== lastVideoTime) {
+    lastVideoTime = v.currentTime;
+    const ts = performance.now();
+    const pr = pose.detectForVideo(v, ts);
+    const hr = hands.detectForVideo(v, ts);
+    const poseLm = pr.landmarks && pr.landmarks[0] ? pr.landmarks[0] : null;
+    const handLm = (hr.landmarks || []).map((h) => h);
+    const feat = frameFeatures(poseLm, handLm);
+    const handsSeen = handLm.length;
+    if (current) {
+      current.frames.push(feat);
+      const elapsed = performance.now() - current.startedAt;
+      $("status").textContent =
+        `recording ${(elapsed / 1000).toFixed(1)}s, hands ${handsSeen}`;
+      if (elapsed > CAPTURE_MS) finishClip();
+    } else {
+      $("status").textContent = poseLm
+        ? `ready, hands ${handsSeen}` : "no pose: step back until your shoulders are visible";
+    }
+  }
+  requestAnimationFrame(loop);
+}
+
+function finishClip() {
+  const signId = Number($("sign").value);
+  const frames = downsample(current.frames, CLIP_FRAMES);
+  const m = motion(frames);
+  current = null;
+  if (frames.length < CLIP_FRAMES) { log(`discarded: only ${frames.length} frames`); return; }
+  if (m < 0.0005) { log("discarded: almost no movement, was the sign performed?"); return; }
+  clips.push({
+    signer: $("signer").value.trim() || "unknown",
+    sign_id: signId,
+    label_arabic: labels[signId - 1] ?? null,
+    recorded_at: new Date().toISOString(),
+    frames,
+    motion: Number(m.toFixed(5)),
+  });
+  render();
+  log(`saved sign ${signId} (${clips.filter((c) => c.sign_id === signId).length} clips)`);
+}
+
+function render() {
+  $("count").textContent = `${clips.length} clips recorded`;
+  $("download").disabled = clips.length === 0;
+  $("clear").disabled = clips.length === 0;
+  const bySign = new Map();
+  clips.forEach((c) => bySign.set(c.sign_id, (bySign.get(c.sign_id) || 0) + 1));
+  const body = $("table").querySelector("tbody");
+  body.innerHTML = "";
+  [...bySign.entries()].sort((a, b) => a[0] - b[0]).forEach(([id, n]) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${id} ${labels[id - 1] ?? ""}</td><td>${n}</td>`;
+    body.appendChild(tr);
+  });
+}
+
+async function boot() {
+  try {
+    const core = await (await fetch(CORE_URL)).json();
+    const lab = await (await fetch(LABELS_URL)).json();
+    labels = lab.AR_WORDS;
+    english = lab.EN_WORDS;
+    const sel = $("sign");
+    core.sign_ids.forEach((id) => {
+      const o = document.createElement("option");
+      o.value = id; o.textContent = `${id} · ${labels[id - 1] ?? ""}${english && english[id - 1] ? " (" + english[id - 1] + ")" : ""}`;
+      sel.appendChild(o);
+    });
+  } catch (e) {
+    log("could not load the vocabulary files (" + e.message + "). If this page was opened as a file, serve the folder instead: python3 -m http.server 8000, then open http://localhost:8000/web/record.html");
+    $("start").disabled = true;
+  }
+  await init();
+}
+
+$("start").onclick = async () => {
+if (!$("consent").checked) { log("consent is required before recording or downloading"); return; }
+  try {
+    $("status").textContent = "starting camera...";
+    stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } });
+    const v = $("video");
+    v.srcObject = stream; await v.play();
+    running = true; $("record").disabled = false; loop();
+  } catch (e) { log("camera failed: " + e.message); $("status").textContent = "camera blocked: " + e.message; }
+};
+
+$("record").onclick = () => {
+if (!$("consent").checked) { log("consent is required before recording or downloading"); return; }
+  if (current) return;
+  current = { frames: [], startedAt: performance.now() };
+};
+
+$("download").onclick = () => {
+if (!$("consent").checked) { log("consent is required before recording or downloading"); return; }
+  const payload = {
+    format: "signbridge-recordings-v1",
+    feature_dim: FEAT_DIM,
+    clip_frames: CLIP_FRAMES,
+    recorded_by: $("signer").value.trim() || "unknown",
+    created_at: new Date().toISOString(),
+    consent: {
+      accepted: $("consent").checked,
+      statement_version: "v1",
+      statement_date: "2026-12-08",
+      accepted_at: consentAcceptedAt,
+    },
+    clips,
+  };
+  const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `signbridge-${payload.recorded_by}-${Date.now()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+let consentAcceptedAt = null;
+$("consent").onchange = () => {
+  consentAcceptedAt = $("consent").checked ? new Date().toISOString() : null;
+  log($("consent").checked ? "consent accepted" : "consent withdrawn, recording disabled");
+};
+
+$("clear").onclick = () => { clips.length = 0; render(); log("cleared"); };
+
+boot();
+</script>
+</body>
+</html>
