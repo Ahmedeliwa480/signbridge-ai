@@ -7,7 +7,21 @@ clips each, holds a new person at 33 to 47 percent no matter what the model does
 This is a data collection tool. It is deliberately plain, and it is not a product screen: the app
 UI, the avatar and all design decisions still wait for the product owner to choose from options.
 
-## Running it
+## For a volunteer, today
+
+Send them this link: <https://ahmedeliwa480.github.io/signbridge-ai/record/>
+
+It is served over https, so the phone camera works, and nothing has to be installed. They tick
+the consent box, enter a signer id, record the core vocabulary, then press **Share clips** and
+send the file to whoever invited them through the phone's own share sheet (WhatsApp, email, any
+app). If their browser cannot share a file, the button is disabled and they press **Download
+clips** instead and send the file themselves. No address is published on the page: the person who
+invited the volunteer gives it to them directly.
+
+`docs/PARTNERSHIP.md` and `docs/PARTNERSHIP_AR.md` are the one page brief to send an
+organisation that might provide signers.
+
+## Running it locally, for development
 
 It needs a local web server, because browsers block module imports and `fetch` from `file://`:
 
@@ -31,7 +45,8 @@ no account and no server component.
 5. Repeat at least five times per sign, varying nothing except the sign itself: same distance,
    same lighting, same background. Variation between repetitions is what teaches the model
    invariance; variation inside one signer's setup is noise.
-6. Press Download. The file is `signbridge-<signer>-<timestamp>.json`.
+6. Press Share clips to send the file from the phone, or Download to save it. The file is
+   `signbridge-<signer>-<timestamp>.json`.
 
 The page refuses a clip that has no movement or too few frames, and says why, instead of saving a
 bad clip that will quietly hurt the model later.

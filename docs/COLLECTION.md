@@ -9,7 +9,10 @@ A guided capture screen, phone or laptop, that a contributor can use without tra
 
 1. **Consent and licence first.** Every contributor signs a release that permits commercial
    use of their recordings, names how long they are kept, and can be withdrawn. Deaf
-   contributors are paid, not asked for a favour.
+   contributors are paid, not asked for a favour. That is the intent and it is not met yet: the
+   project currently has no budget, so what a contributor gets today is credit, the tool itself
+   and openly released data. `docs/PARTNERSHIP.md` says this plainly to partners rather than
+   hiding it.
 2. **Per sign prompt.** The target sign is shown as Arabic text plus a reference video from a
    deaf signer, never as a written description alone.
 3. **Automatic checks before accepting a take:** one person in frame, both hands visible for
