@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>SignBridge recording page</title>
+<link rel="stylesheet" href="tokens.css">
 <style>
   /* Deliberately plain: this is a data collection tool, not a product screen. */
   body { font-family: system-ui, sans-serif; margin: 1rem auto; padding: 0 1rem; max-width: 720px; line-height: 1.5; }
@@ -12,13 +13,29 @@
   .ok { color: #0a7d32; } .bad { color: #b3261e; }
   #log { font-family: ui-monospace, monospace; font-size: 13px; max-height: 180px; overflow: auto;
          background: #f6f6f6; padding: .5rem; border-radius: 4px; white-space: pre-wrap; }
-  button { padding: .45rem .9rem; font-size: 1rem; }
+  button { border:0; border-radius:var(--ishara-r-pill); padding:13px 20px; font:inherit;
+           font-weight:800; font-size:15px; color:#fff; background:var(--ishara-grad-primary-button);
+           box-shadow:var(--ishara-sh-primary-button); cursor:pointer; }
+  button:disabled { opacity:.45; box-shadow:none; }
+  button.ghost { background:#fff; color:var(--ishara-primary); box-shadow:var(--ishara-sh-ghost-button); }
+  .brandband { background:#000; border-radius:var(--ishara-r-card);
+               padding:18px; display:flex; justify-content:center; margin-bottom:18px; }
+  .brandband img { width:min(320px,80%); display:block; }
+  h1 { font-size:21px; font-weight:800; color:var(--ishara-ink); text-align:center; margin:0 0 14px; }
+  p, #log, table { color:var(--ishara-ink); }
+  #log { background:#fff; box-shadow:var(--ishara-sh-card); border-radius:var(--ishara-r-input); }
+  #consentblock, #sendblock { background:var(--ishara-surface); border-radius:var(--ishara-r-card);
+               padding:var(--ishara-s-card-pad); box-shadow:var(--ishara-sh-card); }
+  table { background:#fff; border-radius:var(--ishara-r-card); padding:10px; box-shadow:var(--ishara-sh-card); }
   table { border-collapse: collapse; font-size: 14px; }
   td, th { border-bottom: 1px solid #ddd; padding: .2rem .6rem; text-align: left; }
 </style>
 </head>
-<body>
-<h1>SignBridge recording page</h1>
+<body class="ishara-page">
+<header class="brandband">
+  <img src="assets/logo.jpg" alt="Ishara - AI Sign Language Translator">
+</header>
+<h1>تسجيل الإشارات · Recording page</h1>
 <p>Records one signer performing the core vocabulary and exports the clips in the format the
 training pipeline reads. No account, no upload: everything stays in this browser until you press
 download. Stand so your shoulders and both hands are in frame, face the camera, keep the whole
