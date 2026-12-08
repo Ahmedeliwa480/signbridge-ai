@@ -60,9 +60,19 @@ sign inside the frame.</p>
 <table id="table"><thead><tr><th>sign</th><th>clips</th></tr></thead><tbody></tbody></table>
 <div id="log"></div>
 
+<div class="row" id="sendblock" style="display:block;max-width:980px;line-height:1.6">
+  <b>After you download</b>
+  <div id="sendtext">Send the downloaded file back to the project. If no address is shown here,
+  ask the person who invited you for it.</div>
+</div>
+
 <script type="module">
 import { FilesetResolver, PoseLandmarker, HandLandmarker } from
   "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+
+// Where volunteers send their downloaded file. Leave empty until the project has an
+// address it is willing to publish; the page then tells them to ask for it.
+const SEND_TO = "";
 
 const CORE_URL = "../models/core_vocabulary.json";
 const LABELS_URL = "../models/karsl502_labels.json";
@@ -205,6 +215,15 @@ function render() {
 }
 
 async function boot() {
+  if (SEND_TO) {
+    const el = $("sendtext");
+    el.innerHTML = 'Send the downloaded file to <a id="sendmail"></a>. It contains landmark ' +
+      'numbers only, not video.';
+    const a = $("sendmail");
+    a.href = "mailto:" + SEND_TO + "?subject=SignBridge%20recordings";
+    a.textContent = SEND_TO;
+  }
+
   try {
     const core = await (await fetch(CORE_URL)).json();
     const lab = await (await fetch(LABELS_URL)).json();
