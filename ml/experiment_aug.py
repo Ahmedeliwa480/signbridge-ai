@@ -296,11 +296,21 @@ def main():
             y = np.array([label_of[test_clips[i]["sign_id"]] for i in te_idx])
             pred = p.argmax(1)
             top5 = np.argsort(-p, axis=1)[:, :5]
+            who_arr = np.array([str(test_clips[i].get("signer", "?")) for i in te_idx])
+            per_signer = {}
+            for s in sorted(set(who_arr.tolist())):
+                m = who_arr == s
+                per_signer[s] = {
+                    "n": int(m.sum()),
+                    "top1": round(float((pred[m] == y[m]).mean()), 4),
+                    "top5": round(float((top5[m] == y[m, None]).any(1).mean()), 4),
+                }
             rec = {
                 "config": name, "seed": seed, "chosen_epoch": epoch,
                 "val_top1_train_signers": round(val_top1, 4),
                 "test_top1": round(float((pred == y).mean()), 4),
                 "test_top5": round(float((top5 == y[:, None]).any(1).mean()), 4),
+                "per_signer": per_signer,
                 "seconds": round(time.time() - t0, 1),
             }
             print(json.dumps(rec), flush=True)
