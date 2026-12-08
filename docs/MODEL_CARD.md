@@ -1,4 +1,4 @@
-# Model card: SignBridge isolated sign classifier v0.2
+# Model card: Ishara isolated sign classifier v0.2
 
 ## What it is
 

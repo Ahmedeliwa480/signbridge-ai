@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>SignBridge recording page</title>
+<title>Ishara · recording page</title>
 <link rel="stylesheet" href="tokens.css">
 <style>
   /* Deliberately plain: this is a data collection tool, not a product screen. */
@@ -45,13 +45,13 @@ sign inside the frame.</p>
   <label style="display:block;line-height:1.6">
     <input type="checkbox" id="consent">
     <b>Consent (required before recording)</b><br>
-    I agree that the clips I record on this page may be used to train SignBridge's Egyptian Sign
+    I agree that the clips I record on this page may be used to train Ishara's Egyptian Sign
     Language recognition model, and that the trained model may be published. No clip of me will be
     published. I can ask for my recordings to be deleted at any time by emailing the project, and
     they will be removed from the training set. I am 18 or older, or a parent or guardian agrees
     on my behalf.
   </label>
-  <div id="consentver" style="opacity:.7;font-size:.85em">consent statement v1, 8 December 2026</div>
+  <div id="consentver" style="opacity:.7;font-size:.85em">consent statement v2, 8 December 2026</div>
 </div>
 
 <div class="row">
@@ -242,7 +242,7 @@ async function boot() {
     el.innerHTML = 'Send the downloaded file to <a id="sendmail"></a>. It contains landmark ' +
       'numbers only, not video.';
     const a = $("sendmail");
-    a.href = "mailto:" + SEND_TO + "?subject=SignBridge%20recordings";
+    a.href = "mailto:" + SEND_TO + "?subject=Ishara%20recordings";
     a.textContent = SEND_TO;
   }
 
@@ -290,7 +290,7 @@ function buildPayload() {
     created_at: new Date().toISOString(),
     consent: {
       accepted: $("consent").checked,
-      statement_version: "v1",
+      statement_version: "v2",
       statement_date: "2026-12-08",
       accepted_at: consentAcceptedAt,
     },
@@ -311,7 +311,7 @@ $("share").onclick = async () => {
   const file = new File([JSON.stringify(payload)], name, { type: "application/json" });
   if (!canShareFiles()) { log("this browser cannot share a file; use Download clips"); return; }
   try {
-    await navigator.share({ files: [file], title: "SignBridge recordings" });
+    await navigator.share({ files: [file], title: "Ishara recordings" });
     log("shared " + name);
   } catch (e) {
     log("share cancelled: " + (e && e.message ? e.message : e));

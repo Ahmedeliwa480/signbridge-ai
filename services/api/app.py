@@ -1,4 +1,4 @@
-"""SignBridge inference API.
+"""Ishara inference API.
 
 Sign to text:
   POST /v1/recognize/landmarks   landmark sequence in, ranked Arabic glosses out
@@ -33,7 +33,7 @@ _ML_DIR = os.path.join(
 if _ML_DIR not in sys.path:
     sys.path.insert(0, _ML_DIR)
 
-app = FastAPI(title="SignBridge AI", version="0.1.0",
+app = FastAPI(title="Ishara", version="0.1.0",
               description="Arabic sign language recognition. Egyptian Sign Language first.")
 _recognizer: SignRecognizer | None = None
 

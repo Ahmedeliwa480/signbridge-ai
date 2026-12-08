@@ -1,4 +1,4 @@
-"""Evaluate the trained SignBridge classifier on a held-out set of clips.
+"""Evaluate the trained Ishara classifier on a held-out set of clips.
 
 The point of this script is the signer-independent number: train on the clips of the
 signers you have, evaluate on the clips of a signer the model has never seen. It also

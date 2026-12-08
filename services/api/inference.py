@@ -1,4 +1,4 @@
-"""Inference for the SignBridge isolated-sign model.
+"""Inference for the Ishara isolated-sign model.
 
 Loads the exported ONNX model plus the KArSL-502 label list and turns a landmark
 sequence into ranked Arabic glosses.

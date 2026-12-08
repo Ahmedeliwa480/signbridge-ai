@@ -1,4 +1,4 @@
-# SignBridge AI: the research the product has to stand on
+# Ishara: the research the product has to stand on
 
 Written 7 December 2026. Every claim below is tied to a source, and every source was
 opened while writing this. Where the literature does not answer a question, the text says so.
@@ -58,7 +58,7 @@ per-character BLEU on CSL-Daily inflates scores
 ([CVIU 2025, doi:10.1016/j.cviu.2025.104498](https://doi.org/10.1016/j.cviu.2025.104498)).
 Read every Arabic SLT number with that in mind.
 
-**Decision for SignBridge:** gloss-free for anything that outputs Arabic text, with glosses kept
+**Decision for Ishara:** gloss-free for anything that outputs Arabic text, with glosses kept
 as an internal annotation and debugging layer. Gloss labels are still needed for data curation
 and for the avatar, which signs one gloss at a time.
 

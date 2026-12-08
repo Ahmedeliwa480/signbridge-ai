@@ -1,4 +1,11 @@
-# SignBridge AI
+# Ishara
+
+**The product is Ishara.** The repository is called `signbridge-ai` because it was created before the
+name existed, and the published recording link (`ahmedeliwa480.github.io/signbridge-ai/record/`) points
+at it, so the name stays as plumbing. Read "signbridge-ai" in a URL, a path or a commit message as the
+engine repository, not as a second product. Technical identifiers keep the old spelling where changing
+them would break something that already exists: the `signbridge-recordings-v1` export format, the
+`signbridge-sign-gru` model name, and file paths.
 
 Bidirectional Arabic sign language platform. Egyptian Sign Language first.
 

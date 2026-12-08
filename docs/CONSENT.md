@@ -1,13 +1,21 @@
 # Consent for recorded sign language clips
 
-Version 1, 8 December 2026. This is the statement every contributor sees and accepts on
+Version 2, 8 December 2026. This is the statement every contributor sees and accepts on
 `web/record.html` before they can record anything. The page will not start the camera, record a
 clip, or export a file until the box is ticked, and `ml/import_recordings.py` refuses any export
 whose `consent.accepted` is not true.
 
+## Version history
+
+- **v2, 8 December 2026.** The product is called Ishara. The only change from v1 is the product
+  name inside the statement; the permissions, the retention and the withdrawal right are
+  unchanged. Exports carry the version they were accepted under, so a clip recorded under v1 still
+  says v1.
+- **v1, 8 December 2026.** First version.
+
 ## The statement
 
-> I agree that the clips I record on this page may be used to train SignBridge's Egyptian Sign
+> I agree that the clips I record on this page may be used to train Ishara's Egyptian Sign
 > Language recognition model, and that the trained model may be published. No clip of me will be
 > published. I can ask for my recordings to be deleted at any time by emailing the project, and
 > they will be removed from the training set. I am 18 or older, or a parent or guardian agrees on

@@ -1,4 +1,4 @@
-"""Train the SignBridge isolated-sign classifier on extracted landmark clips.
+"""Train the Ishara isolated-sign classifier on extracted landmark clips.
 
 Input: a directory of .npz files written by extract_landmarks.py.
 Model: 2-layer bidirectional GRU over the 258-dim per-frame feature vector, attention

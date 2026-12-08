@@ -1,5 +1,5 @@
 {
-  "name": "SignBridge core vocabulary v1",
+  "name": "Ishara core vocabulary v1",
   "criterion": "High-utility everyday and clinical communication: the concepts a deaf patient or a deaf person meeting a hearing stranger needs first. Chosen by category before any accuracy was measured, so the set is not filtered by what the model happens to do well. Excludes the Arabic alphabet (signs 32-70, fingerspelling, a separate capability) and rare conditions, religious and ceremonial vocabulary, and household items unlikely in a first conversation.",
   "size": 145,
   "sign_ids": [

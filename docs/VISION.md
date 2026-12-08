@@ -13,7 +13,7 @@ none of them work on Egyptian Sign Language in sentences.
 
 ## The product
 
-SignBridge AI is four systems over one engine.
+Ishara is four systems over one engine.
 
 1. **Speech to sign.** What the hearing person says appears as signing, as text, and as
    speech-to-text for the deaf user to read.
