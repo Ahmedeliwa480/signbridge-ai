@@ -62,6 +62,12 @@ def main():
             payload = json.load(fh)
         if payload.get("format") != "signbridge-recordings-v1":
             raise SystemExit(f"{path}: not a recording page export")
+        consent = payload.get("consent") or {}
+        if not consent.get("accepted"):
+            raise SystemExit(
+                f"{path}: no accepted consent recorded, refusing to import. "
+                "The contributor must tick the consent box before recording."
+            )
         for i, clip in enumerate(payload.get("clips", [])):
             frames = np.asarray(clip.get("frames", []), dtype=np.float32)
             sign_id = int(clip.get("sign_id", 0) or 0)

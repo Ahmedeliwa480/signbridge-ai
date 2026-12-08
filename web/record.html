@@ -23,6 +23,19 @@ training pipeline reads. No account, no upload: everything stays in this browser
 download. Stand so your shoulders and both hands are in frame, face the camera, keep the whole
 sign inside the frame.</p>
 
+<div class="row" id="consentblock" style="display:block;max-width:980px">
+  <label style="display:block;line-height:1.6">
+    <input type="checkbox" id="consent">
+    <b>Consent (required before recording)</b><br>
+    I agree that the clips I record on this page may be used to train SignBridge's Egyptian Sign
+    Language recognition model, and that the trained model may be published. No clip of me will be
+    published. I can ask for my recordings to be deleted at any time by emailing the project, and
+    they will be removed from the training set. I am 18 or older, or a parent or guardian agrees
+    on my behalf.
+  </label>
+  <div id="consentver" style="opacity:.7;font-size:.85em">consent statement v1, 8 December 2026</div>
+</div>
+
 <div class="row">
   <label>Signer id <input id="signer" value="04" size="6"></label>
   <label>Sign <select id="sign" style="min-width:320px;max-width:100%"></select></label>
@@ -211,6 +224,7 @@ async function boot() {
 }
 
 $("start").onclick = async () => {
+if (!$("consent").checked) { log("consent is required before recording or downloading"); return; }
   try {
     $("status").textContent = "starting camera...";
     stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } });
@@ -221,17 +235,25 @@ $("start").onclick = async () => {
 };
 
 $("record").onclick = () => {
+if (!$("consent").checked) { log("consent is required before recording or downloading"); return; }
   if (current) return;
   current = { frames: [], startedAt: performance.now() };
 };
 
 $("download").onclick = () => {
+if (!$("consent").checked) { log("consent is required before recording or downloading"); return; }
   const payload = {
     format: "signbridge-recordings-v1",
     feature_dim: FEAT_DIM,
     clip_frames: CLIP_FRAMES,
     recorded_by: $("signer").value.trim() || "unknown",
     created_at: new Date().toISOString(),
+    consent: {
+      accepted: $("consent").checked,
+      statement_version: "v1",
+      statement_date: "2026-12-08",
+      accepted_at: consentAcceptedAt,
+    },
     clips,
   };
   const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
@@ -240,6 +262,12 @@ $("download").onclick = () => {
   a.download = `signbridge-${payload.recorded_by}-${Date.now()}.json`;
   a.click();
   URL.revokeObjectURL(a.href);
+};
+
+let consentAcceptedAt = null;
+$("consent").onchange = () => {
+  consentAcceptedAt = $("consent").checked ? new Date().toISOString() : null;
+  log($("consent").checked ? "consent accepted" : "consent withdrawn, recording disabled");
 };
 
 $("clear").onclick = () => { clips.length = 0; render(); log("cleared"); };
