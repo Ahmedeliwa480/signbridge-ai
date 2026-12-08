@@ -5,7 +5,8 @@
 <title>SignBridge recording page</title>
 <style>
   /* Deliberately plain: this is a data collection tool, not a product screen. */
-  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 720px; line-height: 1.5; }
+  body { font-family: system-ui, sans-serif; margin: 1rem auto; padding: 0 1rem; max-width: 720px; line-height: 1.5; }
+  h1 { font-size: clamp(1.35rem, 6vw, 2rem); margin: .2rem 0 .6rem; }
   video { width: 100%; max-width: 480px; background: #000; border-radius: 4px; }
   .row { display: flex; gap: 1rem; align-items: center; margin: .5rem 0; flex-wrap: wrap; }
   .ok { color: #0a7d32; } .bad { color: #b3261e; }
@@ -63,8 +64,10 @@ sign inside the frame.</p>
 
 <div class="row" id="sendblock" style="display:block;max-width:980px;line-height:1.6">
   <b>After you download</b>
-  <div id="sendtext">Send the downloaded file back to the project. If no address is shown here,
-  ask the person who invited you for it.</div>
+  <div id="sendtext">Press <b>Share clips</b> and send the file to whoever invited you, using
+  anything on your phone (WhatsApp, email, a chat). If your browser cannot share a file, press
+  <b>Download clips</b> and send the file yourself. If no address is shown here, ask the person who
+  invited you for it.</div>
 </div>
 
 <script type="module">
