@@ -1,0 +1,225 @@
+{
+  "data": {
+    "clips": 725,
+    "classes": 145,
+    "signers": [
+      "01",
+      "02",
+      "03"
+    ],
+    "clips_under_2s": 457,
+    "median_duration_s": 1.8
+  },
+  "features": {
+    "mean_pose_rate": 1.0,
+    "mean_left_rate": 0.8447,
+    "mean_right_rate": 0.5185,
+    "clips_with_no_hand": 1,
+    "clips_with_one_hand_only": 277
+  },
+  "protocol_A_random": {
+    "top1": 0.8552,
+    "top1_sd": 0.0282,
+    "top5": 0.9264,
+    "top5_sd": 0.0086,
+    "n_train": 580,
+    "n_test": 145,
+    "seeds": 3
+  },
+  "protocol_B_signer_independent": {
+    "01": {
+      "top1": 0.1958,
+      "top1_sd": 0.0074,
+      "top5": 0.3492,
+      "top5_sd": 0.0194,
+      "n_train_clips": 549,
+      "n_train_classes": 135,
+      "n_test_clips": 126,
+      "n_test_classes": 64,
+      "n_test_unscorable": 50,
+      "seeds": 3,
+      "chance_top1_pct": 0.74
+    },
+    "02": {
+      "top1": 0.1282,
+      "top1_sd": 0.0181,
+      "top5": 0.4017,
+      "top5_sd": 0.0121,
+      "n_train_clips": 632,
+      "n_train_classes": 142,
+      "n_test_clips": 78,
+      "n_test_classes": 47,
+      "n_test_unscorable": 15,
+      "seeds": 3,
+      "chance_top1_pct": 0.7
+    },
+    "03": {
+      "top1": 0.2746,
+      "top1_sd": 0.0124,
+      "top5": 0.4766,
+      "top5_sd": 0.0247,
+      "n_train_clips": 269,
+      "n_train_classes": 94,
+      "n_test_clips": 201,
+      "n_test_classes": 70,
+      "n_test_unscorable": 255,
+      "seeds": 5,
+      "chance_top1_pct": 1.06
+    }
+  },
+  "worst_classes_holdout03": [
+    {
+      "karsl_id": 1,
+      "gloss": "0",
+      "n": 4,
+      "top1": 0.0,
+      "top5": 0.0
+    },
+    {
+      "karsl_id": 2,
+      "gloss": "1",
+      "n": 3,
+      "top1": 0.0,
+      "top5": 0.067
+    },
+    {
+      "karsl_id": 116,
+      "gloss": "ألم",
+      "n": 4,
+      "top1": 0.0,
+      "top5": 0.6
+    },
+    {
+      "karsl_id": 289,
+      "gloss": "أهلا وسهلاً",
+      "n": 4,
+      "top1": 0.0,
+      "top5": 0.4
+    },
+    {
+      "karsl_id": 255,
+      "gloss": "تعب",
+      "n": 4,
+      "top1": 0.0,
+      "top5": 0.2
+    },
+    {
+      "karsl_id": 194,
+      "gloss": "جد",
+      "n": 4,
+      "top1": 0.0,
+      "top5": 0.05
+    },
+    {
+      "karsl_id": 281,
+      "gloss": "داخل",
+      "n": 4,
+      "top1": 0.0,
+      "top5": 0.45
+    },
+    {
+      "karsl_id": 327,
+      "gloss": "دورة مياه (حمام)",
+      "n": 4,
+      "top1": 0.0,
+      "top5": 0.0
+    },
+    {
+      "karsl_id": 316,
+      "gloss": "سكين",
+      "n": 4,
+      "top1": 0.0,
+      "top5": 0.05
+    },
+    {
+      "karsl_id": 203,
+      "gloss": "شاب",
+      "n": 4,
+      "top1": 0.0,
+      "top5": 0.55
+    },
+    {
+      "karsl_id": 496,
+      "gloss": "صيدلي",
+      "n": 4,
+      "top1": 0.0,
+      "top5": 0.3
+    },
+    {
+      "karsl_id": 100,
+      "gloss": "صيدلية",
+      "n": 4,
+      "top1": 0.0,
+      "top5": 0.0
+    }
+  ],
+  "zero_hit_classes_holdout03": [
+    44,
+    45,
+    47,
+    46,
+    41
+  ],
+  "under_2s_holdout03": [
+    [
+      {
+        "n": 157,
+        "top1": 0.2994,
+        "top5": 0.4713
+      },
+      {
+        "n": 44,
+        "top1": 0.25,
+        "top5": 0.3864
+      }
+    ],
+    [
+      {
+        "n": 157,
+        "top1": 0.2994,
+        "top5": 0.5287
+      },
+      {
+        "n": 44,
+        "top1": 0.2273,
+        "top5": 0.4773
+      }
+    ],
+    [
+      {
+        "n": 157,
+        "top1": 0.2357,
+        "top5": 0.4586
+      },
+      {
+        "n": 44,
+        "top1": 0.3182,
+        "top5": 0.4773
+      }
+    ],
+    [
+      {
+        "n": 157,
+        "top1": 0.293,
+        "top5": 0.4713
+      },
+      {
+        "n": 44,
+        "top1": 0.1818,
+        "top5": 0.4091
+      }
+    ],
+    [
+      {
+        "n": 157,
+        "top1": 0.2803,
+        "top5": 0.4777
+      },
+      {
+        "n": 44,
+        "top1": 0.2727,
+        "top5": 0.5455
+      }
+    ]
+  ]
+}

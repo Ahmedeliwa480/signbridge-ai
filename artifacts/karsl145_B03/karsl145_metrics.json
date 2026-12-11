@@ -1,0 +1,686 @@
+{
+  "feat_dim": 258,
+  "n_frames": 8,
+  "epochs": 60,
+  "n_clips": 725,
+  "n_classes": 145,
+  "signers": [
+    "01",
+    "02",
+    "03"
+  ],
+  "extractor": "ml/extract_landmarks.py frame_features (pose 132 + left 63 + right 63), via ml/extract_karsl145.py; frames read by extract_video_landmarks.read_frames",
+  "protocols": {
+    "B_signer_independent": {
+      "folds": {
+        "03": {
+          "held_out_signer": "03",
+          "runs": [
+            {
+              "n_test": 201,
+              "top1": 0.2886,
+              "top5": 0.4527,
+              "n_classes_tested": 70,
+              "classes_with_zero_top1": 44,
+              "under_2s": {
+                "n": 157,
+                "top1": 0.2994,
+                "top5": 0.4713
+              },
+              "over_2s": {
+                "n": 44,
+                "top1": 0.25,
+                "top5": 0.3864
+              },
+              "worst_classes": [
+                {
+                  "karsl_id": 0,
+                  "gloss": "0",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 75,
+                  "gloss": "صيدلية",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 15,
+                  "gloss": "ألم",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 1.0
+                },
+                {
+                  "karsl_id": 130,
+                  "gloss": "يساعد",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 40,
+                  "gloss": "جد",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 124,
+                  "gloss": "ولادة",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 93,
+                  "gloss": "قصير",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.75
+                },
+                {
+                  "karsl_id": 37,
+                  "gloss": "تعب",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 53,
+                  "gloss": "داخل",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.5
+                },
+                {
+                  "karsl_id": 92,
+                  "gloss": "قريب",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 114,
+                  "gloss": "من خلال",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 18,
+                  "gloss": "أهلا وسهلاً",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.75
+                },
+                {
+                  "karsl_id": 65,
+                  "gloss": "سكين",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 56,
+                  "gloss": "دورة مياه (حمام)",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 74,
+                  "gloss": "صيدلي",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                }
+              ],
+              "seed": 0,
+              "train_seconds": 11.6,
+              "wall_seconds": 12.1
+            },
+            {
+              "n_test": 201,
+              "top1": 0.2836,
+              "top5": 0.5174,
+              "n_classes_tested": 70,
+              "classes_with_zero_top1": 45,
+              "under_2s": {
+                "n": 157,
+                "top1": 0.2994,
+                "top5": 0.5287
+              },
+              "over_2s": {
+                "n": 44,
+                "top1": 0.2273,
+                "top5": 0.4773
+              },
+              "worst_classes": [
+                {
+                  "karsl_id": 0,
+                  "gloss": "0",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 75,
+                  "gloss": "صيدلية",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 130,
+                  "gloss": "يساعد",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.5
+                },
+                {
+                  "karsl_id": 40,
+                  "gloss": "جد",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.25
+                },
+                {
+                  "karsl_id": 67,
+                  "gloss": "شاب",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 1.0
+                },
+                {
+                  "karsl_id": 124,
+                  "gloss": "ولادة",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 93,
+                  "gloss": "قصير",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.5
+                },
+                {
+                  "karsl_id": 37,
+                  "gloss": "تعب",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.25
+                },
+                {
+                  "karsl_id": 53,
+                  "gloss": "داخل",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.5
+                },
+                {
+                  "karsl_id": 92,
+                  "gloss": "قريب",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.75
+                },
+                {
+                  "karsl_id": 114,
+                  "gloss": "من خلال",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 18,
+                  "gloss": "أهلا وسهلاً",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.75
+                },
+                {
+                  "karsl_id": 65,
+                  "gloss": "سكين",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 56,
+                  "gloss": "دورة مياه (حمام)",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 74,
+                  "gloss": "صيدلي",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.5
+                }
+              ],
+              "seed": 1,
+              "train_seconds": 11.8,
+              "wall_seconds": 11.9
+            },
+            {
+              "n_test": 201,
+              "top1": 0.2537,
+              "top5": 0.4627,
+              "n_classes_tested": 70,
+              "classes_with_zero_top1": 47,
+              "under_2s": {
+                "n": 157,
+                "top1": 0.2357,
+                "top5": 0.4586
+              },
+              "over_2s": {
+                "n": 44,
+                "top1": 0.3182,
+                "top5": 0.4773
+              },
+              "worst_classes": [
+                {
+                  "karsl_id": 0,
+                  "gloss": "0",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 75,
+                  "gloss": "صيدلية",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 15,
+                  "gloss": "ألم",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 1.0
+                },
+                {
+                  "karsl_id": 130,
+                  "gloss": "يساعد",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.25
+                },
+                {
+                  "karsl_id": 40,
+                  "gloss": "جد",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 124,
+                  "gloss": "ولادة",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 93,
+                  "gloss": "قصير",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.75
+                },
+                {
+                  "karsl_id": 37,
+                  "gloss": "تعب",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 53,
+                  "gloss": "داخل",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.75
+                },
+                {
+                  "karsl_id": 92,
+                  "gloss": "قريب",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.25
+                },
+                {
+                  "karsl_id": 114,
+                  "gloss": "من خلال",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 18,
+                  "gloss": "أهلا وسهلاً",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.25
+                },
+                {
+                  "karsl_id": 65,
+                  "gloss": "سكين",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 56,
+                  "gloss": "دورة مياه (حمام)",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 74,
+                  "gloss": "صيدلي",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.75
+                }
+              ],
+              "seed": 2,
+              "train_seconds": 11.8,
+              "wall_seconds": 11.9
+            },
+            {
+              "n_test": 201,
+              "top1": 0.2687,
+              "top5": 0.4577,
+              "n_classes_tested": 70,
+              "classes_with_zero_top1": 46,
+              "under_2s": {
+                "n": 157,
+                "top1": 0.293,
+                "top5": 0.4713
+              },
+              "over_2s": {
+                "n": 44,
+                "top1": 0.1818,
+                "top5": 0.4091
+              },
+              "worst_classes": [
+                {
+                  "karsl_id": 0,
+                  "gloss": "0",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 106,
+                  "gloss": "مستشفى",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.5
+                },
+                {
+                  "karsl_id": 75,
+                  "gloss": "صيدلية",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 130,
+                  "gloss": "يساعد",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.25
+                },
+                {
+                  "karsl_id": 40,
+                  "gloss": "جد",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 67,
+                  "gloss": "شاب",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 1.0
+                },
+                {
+                  "karsl_id": 124,
+                  "gloss": "ولادة",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 37,
+                  "gloss": "تعب",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 53,
+                  "gloss": "داخل",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.5
+                },
+                {
+                  "karsl_id": 92,
+                  "gloss": "قريب",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 114,
+                  "gloss": "من خلال",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 18,
+                  "gloss": "أهلا وسهلاً",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.25
+                },
+                {
+                  "karsl_id": 65,
+                  "gloss": "سكين",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 56,
+                  "gloss": "دورة مياه (حمام)",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 74,
+                  "gloss": "صيدلي",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.25
+                }
+              ],
+              "seed": 3,
+              "train_seconds": 12.0,
+              "wall_seconds": 12.1
+            },
+            {
+              "n_test": 201,
+              "top1": 0.2786,
+              "top5": 0.4925,
+              "n_classes_tested": 70,
+              "classes_with_zero_top1": 41,
+              "under_2s": {
+                "n": 157,
+                "top1": 0.2803,
+                "top5": 0.4777
+              },
+              "over_2s": {
+                "n": 44,
+                "top1": 0.2727,
+                "top5": 0.5455
+              },
+              "worst_classes": [
+                {
+                  "karsl_id": 0,
+                  "gloss": "0",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 75,
+                  "gloss": "صيدلية",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 15,
+                  "gloss": "ألم",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 1.0
+                },
+                {
+                  "karsl_id": 130,
+                  "gloss": "يساعد",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 40,
+                  "gloss": "جد",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 67,
+                  "gloss": "شاب",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.75
+                },
+                {
+                  "karsl_id": 124,
+                  "gloss": "ولادة",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 37,
+                  "gloss": "تعب",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.75
+                },
+                {
+                  "karsl_id": 53,
+                  "gloss": "داخل",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 92,
+                  "gloss": "قريب",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 1.0
+                },
+                {
+                  "karsl_id": 114,
+                  "gloss": "من خلال",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 18,
+                  "gloss": "أهلا وسهلاً",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 65,
+                  "gloss": "سكين",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.25
+                },
+                {
+                  "karsl_id": 56,
+                  "gloss": "دورة مياه (حمام)",
+                  "n": 4,
+                  "top1": 0.0,
+                  "top5": 0.0
+                },
+                {
+                  "karsl_id": 1,
+                  "gloss": "1",
+                  "n": 3,
+                  "top1": 0.0,
+                  "top5": 0.333
+                }
+              ],
+              "seed": 4,
+              "train_seconds": 11.9,
+              "wall_seconds": 12.0
+            }
+          ],
+          "n_train_clips": 269,
+          "n_train_classes": 94,
+          "n_train_signers": [
+            "01",
+            "02"
+          ],
+          "n_test_clips_available": 456,
+          "n_test_clips_scored": 201,
+          "n_test_classes": 70,
+          "n_test_clips_unscorable": 255,
+          "top1_mean": 0.2746,
+          "top5_mean": 0.4766,
+          "top1_sd": 0.0124,
+          "top5_sd": 0.0247
+        }
+      }
+    }
+  },
+  "features": {
+    "mean_pose_rate": 1.0,
+    "mean_left_rate": 0.8447,
+    "mean_right_rate": 0.5185,
+    "clips_with_no_hand": 1,
+    "clips_with_one_hand_only": 277
+  },
+  "durations": {
+    "under_2s": 457,
+    "median_s": 1.8,
+    "min_s": 0.933,
+    "max_s": 4.167
+  }
+}

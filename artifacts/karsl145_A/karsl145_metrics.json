@@ -1,0 +1,453 @@
+{
+  "feat_dim": 258,
+  "n_frames": 8,
+  "epochs": 60,
+  "n_clips": 725,
+  "n_classes": 145,
+  "signers": [
+    "01",
+    "02",
+    "03"
+  ],
+  "extractor": "ml/extract_landmarks.py frame_features (pose 132 + left 63 + right 63), via ml/extract_karsl145.py; frames read by extract_video_landmarks.read_frames",
+  "protocols": {
+    "A_random": {
+      "runs": [
+        {
+          "n_test": 145,
+          "top1": 0.8552,
+          "top5": 0.9241,
+          "n_classes_tested": 145,
+          "classes_with_zero_top1": 21,
+          "under_2s": {
+            "n": 94,
+            "top1": 0.8298,
+            "top5": 0.9255
+          },
+          "over_2s": {
+            "n": 51,
+            "top1": 0.902,
+            "top5": 0.9216
+          },
+          "worst_classes": [
+            {
+              "karsl_id": 1,
+              "gloss": "1",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 3,
+              "gloss": "2",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 4,
+              "gloss": "3",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 9,
+              "gloss": "8",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 19,
+              "gloss": "إسعافات أولية",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 43,
+              "gloss": "جرح نازف",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 54,
+              "gloss": "دواء",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 144,
+              "gloss": "ينام",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 133,
+              "gloss": "يسكت",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 140,
+              "gloss": "يقفل ( يغلق )",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 141,
+              "gloss": "يكره",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 130,
+              "gloss": "يساعد",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 127,
+              "gloss": "يدخل",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 14,
+              "gloss": "أسرة",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 13,
+              "gloss": "أخت",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            }
+          ],
+          "seed": 0,
+          "n_train": 580,
+          "n_test_clips": 145,
+          "train_seconds": 25.1,
+          "wall_seconds": 25.6,
+          "train_signers": [
+            "01",
+            "02",
+            "03"
+          ],
+          "test_signers": [
+            "01",
+            "02",
+            "03"
+          ]
+        },
+        {
+          "n_test": 145,
+          "top1": 0.8207,
+          "top5": 0.9172,
+          "n_classes_tested": 145,
+          "classes_with_zero_top1": 26,
+          "under_2s": {
+            "n": 92,
+            "top1": 0.7717,
+            "top5": 0.8913
+          },
+          "over_2s": {
+            "n": 53,
+            "top1": 0.9057,
+            "top5": 0.9623
+          },
+          "worst_classes": [
+            {
+              "karsl_id": 1,
+              "gloss": "1",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 3,
+              "gloss": "2",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 4,
+              "gloss": "3",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 5,
+              "gloss": "4",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 57,
+              "gloss": "رئتان",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 19,
+              "gloss": "إسعافات أولية",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 39,
+              "gloss": "تورم",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 15,
+              "gloss": "ألم",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 48,
+              "gloss": "حمى",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 54,
+              "gloss": "دواء",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 135,
+              "gloss": "يشرب",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 136,
+              "gloss": "يشم",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 12,
+              "gloss": "أخ",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 58,
+              "gloss": "رجل",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 124,
+              "gloss": "ولادة",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            }
+          ],
+          "seed": 1,
+          "n_train": 580,
+          "n_test_clips": 145,
+          "train_seconds": 25.1,
+          "wall_seconds": 25.1,
+          "train_signers": [
+            "01",
+            "02",
+            "03"
+          ],
+          "test_signers": [
+            "01",
+            "02",
+            "03"
+          ]
+        },
+        {
+          "n_test": 145,
+          "top1": 0.8897,
+          "top5": 0.9379,
+          "n_classes_tested": 145,
+          "classes_with_zero_top1": 16,
+          "under_2s": {
+            "n": 94,
+            "top1": 0.8617,
+            "top5": 0.9255
+          },
+          "over_2s": {
+            "n": 51,
+            "top1": 0.9412,
+            "top5": 0.9608
+          },
+          "worst_classes": [
+            {
+              "karsl_id": 1,
+              "gloss": "1",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 8,
+              "gloss": "7",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 106,
+              "gloss": "مستشفى",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 48,
+              "gloss": "حمى",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 54,
+              "gloss": "دواء",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 144,
+              "gloss": "ينام",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 127,
+              "gloss": "يدخل",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 12,
+              "gloss": "أخ",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 82,
+              "gloss": "طفل",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 91,
+              "gloss": "قبيح",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 66,
+              "gloss": "سمين",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 88,
+              "gloss": "فقير",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 95,
+              "gloss": "قلق",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 1.0
+            },
+            {
+              "karsl_id": 53,
+              "gloss": "داخل",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            },
+            {
+              "karsl_id": 92,
+              "gloss": "قريب",
+              "n": 1,
+              "top1": 0.0,
+              "top5": 0.0
+            }
+          ],
+          "seed": 2,
+          "n_train": 580,
+          "n_test_clips": 145,
+          "train_seconds": 25.0,
+          "wall_seconds": 25.1,
+          "train_signers": [
+            "01",
+            "02",
+            "03"
+          ],
+          "test_signers": [
+            "01",
+            "02",
+            "03"
+          ]
+        }
+      ],
+      "top1_mean": 0.8552,
+      "top1_sd": 0.0282,
+      "top5_mean": 0.9264,
+      "top5_sd": 0.0086
+    }
+  },
+  "features": {
+    "mean_pose_rate": 1.0,
+    "mean_left_rate": 0.8447,
+    "mean_right_rate": 0.5185,
+    "clips_with_no_hand": 1,
+    "clips_with_one_hand_only": 277
+  },
+  "durations": {
+    "under_2s": 457,
+    "median_s": 1.8,
+    "min_s": 0.933,
+    "max_s": 4.167
+  }
+}
